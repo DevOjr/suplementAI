@@ -1,8 +1,8 @@
 # ARCHITECTURE — SuplementAI
 
-Documento vivo de arquitetura. Descreve o frontend, a camada de dados (Prisma + Supabase) e o fluxo de redirecionamento/tracking.
+Documento vivo de arquitetura. Descreve o frontend (Next.js 15 na Vercel), a camada de dados (Prisma + Supabase com RLS), o fluxo de redirecionamento/tracking e o SEO técnico.
 
-Última atualização: 2026-11-30
+Última atualização: 2026-11-30 — produção em `https://suplementai-five.vercel.app`
 
 ---
 
@@ -11,10 +11,13 @@ Documento vivo de arquitetura. Descreve o frontend, a camada de dados (Prisma + 
 A aplicação é **Next.js 15 (App Router)** com renderização server-side e persistência em **PostgreSQL (Supabase) via Prisma ORM**. O catálogo (categorias, produtos e ofertas) é lido do banco em tempo de renderização, com **fallback seguro** para o mock tipado caso o banco esteja temporariamente inacessível ou ainda não tenha sido populado.
 
 ```
-Visitante (mobile)
+Visitante (mobile)  —  https://suplementai-five.vercel.app
       │
       ▼
-Next.js App Router  ──►  src/lib/catalog.ts  ──►  Prisma  ──►  PostgreSQL (Supabase)
+Vercel  ──►  Next.js 15 (App Router, ISR 60s)
+      │
+      ▼
+src/lib/catalog.ts  ──►  Prisma ORM  ──►  PostgreSQL (Supabase, sa-east-1, RLS ativado)
       │                    │ fallback se o banco falhar
       │                    └──►  src/data/mock-products.ts   (catálogo de referência)
       │                    src/lib/pricing.ts                (cálculo puro de preço)
@@ -24,8 +27,10 @@ ProductCard / Ficha do produto
       │  CTA
       ▼
 GET /api/out/[offerId]  ──►  Prisma: busca a Offer pelo id
-                        ├──►  ClickEvent (ipHash SHA-256 + salt, userAgent, referer, UTMs)
+                        ├──►  ClickEvent não bloqueante (ipHash SHA-256 + salt, userAgent, referer, UTMs)
                         └──►  302 Location: <affiliateUrl>  +  Cache-Control: no-store
+
+SEO técnico: /sitemap.xml e /robots.txt derivados de NEXT_PUBLIC_SITE_URL.
 ```
 
 Limites de confiança:
@@ -33,6 +38,7 @@ Limites de confiança:
 - O **conteúdo do catálogo** (nome, marca, preço, descrição) é dado de origem externa e deve ser tratado como texto simples, nunca como HTML.
 - A **rota de saída** é a única superfície que executa ação externa (redirect) e a única que grava dados de clique.
 - O **destino do redirect** nunca vem do cliente — apenas do registro da oferta persistido — o que impede open redirect.
+- O **banco tem Row Level Security ativado**: as roles públicas (`anon`/`authenticated`) não leem nem escrevem nas tabelas; o acesso é exclusivo do Prisma (role `postgres`).
 
 ---
 
@@ -196,6 +202,14 @@ export async function GET(
 - Imagens de produto são SVGs locais em `public/images/products/`, servidos por `next/image`.
 - Os parâmetros de rota no Next 15 são assíncronos (`Promise`), inclusive em route handlers.
 
+### 5.1 SEO técnico
+
+- `NEXT_PUBLIC_SITE_URL` é a **fonte única** da URL canônica. Em produção aponta para o domínio público; localmente, para `http://localhost:3000`.
+- `src/app/layout.tsx` define `metadataBase` a partir dessa variável, o que resolve URLs relativas de `openGraph`/`alternates`.
+- `src/app/sitemap.ts` gera `/sitemap.xml` com as rotas estáticas (`/`, `/produtos`, `/blog`) e uma entrada por produto ativo (via `fetchProducts`).
+- `src/app/robots.ts` gera `/robots.txt` liberando o crawl, bloqueando `/api/` e apontando o `sitemap`.
+- Nenhuma URL de produção fica hardcoded: todos os pontos usam `process.env.NEXT_PUBLIC_SITE_URL || "<fallback>"`.
+
 ---
 
 ## 6. Variáveis de ambiente
@@ -204,7 +218,7 @@ export async function GET(
 |---|---|---|
 | `DATABASE_URL` | Sim | Conexão via pooler do Supabase (pgbouncer, 6543) usada em runtime |
 | `DIRECT_URL` | Sim | Conexão direta (5432) usada por migrations e `prisma db push` |
-| `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública do site (metadata, links canônicos) |
+| `NEXT_PUBLIC_SITE_URL` | Sim (SEO) | URL canônica; consumida por `layout.tsx` (`metadataBase`), `sitemap.ts` e `robots.ts` |
 | `IP_HASH_SALT` | Sim (tracking) | Salt do hash SHA-256 do IP no tracking de cliques |
 
 Segredos vivem em `.env` (local) — nunca versionado. O `.env.example` documenta o formato sem valores reais.

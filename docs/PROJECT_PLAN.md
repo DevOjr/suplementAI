@@ -1,6 +1,6 @@
 # PROJECT PLAN — SuplementAI
 
-Documento vivo de escopo. Define o que está **travado** na Fase 1 (MVP) e o que está **registrado como backlog** para a Fase 2.
+Documento vivo de escopo e execução. Registra o que já foi **concluído**, o que está **em andamento** e o **backlog** futuro.
 
 Última atualização: 2026-11-30
 
@@ -22,9 +22,9 @@ Métricas de sucesso do MVP (sem baseline ainda):
 
 ---
 
-## 2. Fase 1 — MVP (ESCOPO TRAVADO)
+## 2. Etapa 1 — Frontend MVP [CONCLUÍDO]
 
-### 2.1 Dentro do escopo
+Marco: vitrine estática tipada, com mock de catálogo, rodando sem banco de dados.
 
 | # | Entrega | Estado |
 |---|---|---|
@@ -40,19 +40,7 @@ Métricas de sucesso do MVP (sem baseline ainda):
 | 10 | Rota de saída `/api/out/[offerId]` (302 + `no-store`) | DONE |
 | 11 | Build limpo (`npm run build`) | DONE |
 
-### 2.2 Fora do escopo do MVP (proibido nesta fase)
-
-- Carrinho, checkout, cupom, pagamento.
-- Login, cadastro ou qualquer autenticação.
-- 3D / WebGL / Three.js.
-- CMS e MDX.
-- Biblioteca pesada de gráficos.
-- Banco de dados real (relaxado na Fase 2 — ver §3.1).
-- Tracking persistido de cliques (relaxado na Fase 2 — ver §3.2).
-- Integração automática com APIs de lojas.
-- Conteúdo editorial real no blog.
-
-### 2.3 Critérios de aceite do MVP
+### 2.1 Critérios de aceite do MVP
 
 1. `npm run build` passa sem erro de TypeScript ou ESLint.
 2. Todas as rotas renderizam em viewport mobile sem quebra de layout.
@@ -60,74 +48,112 @@ Métricas de sucesso do MVP (sem baseline ainda):
 4. Todo CTA para loja usa `/api/out/[offerId]`, `target="_blank"` e `rel="nofollow sponsored noopener"`.
 5. Oferta inexistente em `/api/out/[offerId]` redireciona (302) para `/produtos`.
 6. Nenhum IP é armazenado em texto puro.
-7. `.env*` e `node_modules/` e `.next/` ignorados pelo Git.
+7. `.env*`, `node_modules/` e `.next/` ignorados pelo Git.
 
 ---
 
-## 3. Fase 2 — Execução em andamento
+## 3. Etapa 2 — Supabase + Prisma + Tracking [CONCLUÍDO]
 
-Ordenado por prioridade sugerida. A ordem é ajustável conforme oportunidade.
+Marco: catálogo lido do PostgreSQL real (Supabase `sa-east-1`) e cliques de saída persistidos de forma anonimizada.
 
-### 3.1 Persistência real — DONE
+### 3.1 Persistência real
 
-- Prisma ORM + PostgreSQL (Supabase) provisionados (região `sa-east-1`).
-- Mock migrado para seed idempotente do banco (`prisma/seed.ts`).
+- Prisma ORM + PostgreSQL (Supabase) provisionados na região `sa-east-1`.
+- Mock migrado para seed idempotente (`prisma/seed.ts`, `upsert` por `slug`): 4 categorias, 5 produtos, 11 ofertas.
 - Modelos aplicados: `Category`, `Product`, `Offer`, `ClickEvent` (ver `docs/ARCHITECTURE.md`).
-- Catálogo lido do banco com fallback seguro para o mock.
-- Escopo de commit: `db`.
+- Catálogo lido do banco via `src/lib/catalog.ts`, com fallback seguro para o mock.
+- Escopos de commit: `db`, `catalog`.
 
-### 3.2 Tracking real de cliques — DONE
+### 3.2 Tracking real de cliques
 
-- `ClickEvent` persistido em `/api/out/[offerId]` antes do redirect (não bloqueante).
+- `ClickEvent` persistido em `/api/out/[offerId]` antes do redirect, de forma **não bloqueante**.
 - Hash de IP com SHA-256 + `IP_HASH_SALT` (nunca IP puro) + filtro de bots.
-- Pendente: painel de agregação por loja e produto.
 - Escopo de commit: `tracking`.
 
-### 3.3 Coleta de afiliados (prioridade média)
+---
 
-- Importação manual assistida de preços por loja.
-- Futuro: integração com APIs oficiais dos programas de afiliados.
-- Requisito: nunca usar scraping ou automação não oficial.
+## 4. Etapa 3 — RLS + Deploy Vercel [CONCLUÍDO]
 
-### 3.4 Evolução visual (prioridade média)
-
-- Apresentação 3D/WebGL dos produtos.
-- Imagens reais dos produtos (substituindo os SVGs do MVP).
-
-### 3.5 Multiagente de marketing (prioridade baixa nesta fase)
-
-- Agentes de conteúdo, curadoria e captação comercial para o SuplementAI.
-- Depende de catálogo real e de volume de conteúdo.
-
-### 3.6 Conteúdo e SEO
-
-- Blog com guias e análises baseadas em laudos.
-- Páginas de categoria indexáveis.
-
-### 3.7 Segurança e publicação em produção — DONE
+Marco: banco blindado e MVP público em produção com deploy automático.
 
 - RLS habilitado nas 4 tabelas do schema `public` (`Category`, `Product`, `Offer`, `ClickEvent`), sem policies públicas: acesso direto por `anon`/`authenticated` bloqueado, mantendo o acesso via Prisma (role `postgres`).
 - Projeto Vercel `suplementai` vinculado ao repositório `DevOjr/suplementAI` (branch `main`), com deploy automático a cada push.
 - Variáveis de produção e preview configuradas: `DATABASE_URL`, `DIRECT_URL`, `IP_HASH_SALT`, `NEXT_PUBLIC_SITE_URL`.
-- Produção pública (SSO Protection restrita a preview): `https://suplementai-devojr.vercel.app`.
-- Escopo de commit: `docs`.
+- Produção pública em `https://suplementai-five.vercel.app`.
+- SEO técnico conectado a `NEXT_PUBLIC_SITE_URL` (`metadataBase`, `/sitemap.xml`, `/robots.txt`).
+- Escopos de commit: `docs`, `web`.
 
 ---
 
-## 4. Riscos
+## 5. Etapa 4 — Go-to-Market & Receita (PRÓXIMO CICLO)
+
+Marco: transformar a vitrine publicada em canal de receita por afiliados.
+
+1. **Domínio customizado** `suplementai.com.br` apontado na Vercel e `NEXT_PUBLIC_SITE_URL` atualizado para ele.
+2. **Cadastro nas plataformas de afiliados** (Shopee, Mercado Livre, Amazon) e geração dos links rastreáveis.
+3. **Substituição dos `affiliateUrl` placeholder** pelos links reais (via `prisma/seed.ts` ou Prisma Studio — ver `docs/OPERATIONS.md`).
+4. **Validação dos primeiros cliques** reais na tabela `ClickEvent` (por oferta, loja e origem UTM).
+5. Definir baseline de métricas antes de propor metas.
+
+---
+
+## 6. Backlog Fase 2
+
+Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em produção sem uma etapa explícita.
+
+### 6.1 Evolução visual (prioridade média)
+
+- Apresentação imersiva 3D/WebGL (Three.js) dos produtos.
+- Imagens reais dos produtos (substituindo os SVGs do MVP).
+
+### 6.2 Orquestração multiagente de marketing e conteúdo (prioridade baixa nesta fase)
+
+- Agentes de conteúdo, curadoria e captação comercial.
+- Depende de catálogo real e de volume de conteúdo.
+
+### 6.3 Blog com artigos e laudos
+
+- Guias e análises baseadas em laudos.
+- Páginas de categoria indexáveis.
+
+### 6.4 Histórico de preços
+
+- Persistir a evolução de `priceInCents` por oferta e exibir a variação na ficha do produto.
+
+### 6.5 Painel de métricas
+
+- Agregação de `ClickEvent` por loja, produto e período.
+
+---
+
+## 7. Itens proibidos nesta fase (trava de escopo)
+
+- Carrinho, checkout, cupom, pagamento.
+- Login, cadastro ou qualquer autenticação.
+- CMS e MDX.
+- Biblioteca pesada de gráficos.
+- Cache distribuído, filas ou workers.
+- `next/font/google` ou qualquer recurso que exija rede no `npm run build`.
+- Integração automática com APIs de lojas (scraping proibido).
+
+---
+
+## 8. Riscos
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
-| Preços desatualizados | Perda de confiança | Marcar coleta manual como pendência; exibir data de coleta na Fase 2 |
-| Dados mock confundidos com reais | Decisão errada do usuário | Comentário explícito no mock e aviso em `AGENTS.md` |
+| Preços desatualizados | Perda de confiança | Coleta manual registrada como pendência; exibir data de coleta |
+| Dados mock confundidos com reais | Decisão errada do usuário | Fallback explícito e aviso em `AGENTS.md` |
 | Comparação injusta entre produtos não equivalentes | Curadoria ruim | Sempre exibir `servingSizeDesc` junto do custo por dose |
-| Crescimento de escopo (3D, CMS, login) | Atraso do MVP | Trava de escopo em `AGENTS.md` e neste documento |
+| Crescimento de escopo (3D, CMS, login) | Atraso da receita | Trava de escopo em `AGENTS.md` e neste documento |
+| Link de afiliado placeholder em produção | Receita perdida | Etapa 4 substitui os `affiliateUrl` antes da divulgação |
 
 ---
 
-## 5. Pendências conhecidas
+## 9. Pendências conhecidas
 
 - Substituir os SVGs de produto por imagens reais.
 - Construir o painel de agregação de `ClickEvent` (por loja e produto).
 - Definir baseline de métricas antes de propor metas.
 - Validar requisitos de disclosure de afiliado por loja.
+- Substituir os links de afiliado placeholder pelos reais (Etapa 4).
