@@ -4,39 +4,40 @@
 
 @layer base {
   :root {
-    /* Fundo Creme Base (#FFFDF5) — alto contraste com tinta preta. */
-    --background: 48 98% 98%;
-    --foreground: 0 0% 4%;
+    /* Clean Modern Pop — base clara sofisticada (slate-50). */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 4%;
+    --card-foreground: 222 47% 11%;
 
-    --primary: 222 47% 11%;
+    /* Azul Royal #2F64D6 */
+    --primary: 221 66% 51%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 48 100% 88%;
-    --secondary-foreground: 0 0% 4%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 48 45% 92%;
-    --muted-foreground: 0 0% 30%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 199 98% 86%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 199 89% 94%;
+    --accent-foreground: 222 47% 11%;
 
-    --destructive: 0 72% 45%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Bordas pretas marcantes (neobrutalismo). */
-    --border: 0 0% 0%;
-    --input: 0 0% 0%;
-    --ring: 221 67% 51%;
+    /* Bordas sutis (slate-200). */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 66% 51%;
 
-    /* Custo por dose: Amarelo Simpsons com tinta preta. */
-    --dose: 0 0% 4%;
+    /* Destaque do custo por dose. */
+    --dose: 222 47% 11%;
     --dose-foreground: 0 0% 100%;
-    --dose-soft: 50 100% 53%;
+    --dose-soft: 50 100% 53%; /* Amarelo Simpsons #FFD90F */
 
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 }
 
@@ -45,13 +46,17 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
 }
 
 @layer utilities {
-  /* Paleta Simpsons Pop Neobrutalista */
+  /* Paleta da marca SuplementAI (usada em auras, ícones e destaques). */
   .bg-brand-yellow {
     background-color: #ffd90f; /* Amarelo Simpsons */
   }
@@ -69,58 +74,41 @@
   }
 
   .bg-brand-cream {
-    background-color: #fffdf5; /* Fundo Creme Base */
+    background-color: #fffdf5;
   }
 
-  .text-brand-pink {
-    color: #f14e95;
+  .text-brand-yellow {
+    color: #ffd90f;
   }
 
   .text-brand-royal {
     color: #2f64d6;
   }
 
-  /* Bordas e sombras duras do neobrutalismo. */
-  .pop-border {
-    border: 2px solid #000;
+  .text-brand-sky {
+    color: #70d1fe;
   }
 
-  .pop-shadow {
-    box-shadow: 4px 4px 0 0 #000;
+  .text-brand-pink {
+    color: #f14e95;
   }
 
-  .pop-shadow-sm {
-    box-shadow: 2px 2px 0 0 #000;
+  /* Superfície padrão dos cards — clean, com sombra difusa moderna. */
+  .surface-card {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(226 232 240 / 0.8);
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px -10px rgb(15 23 42 / 0.08);
   }
 
-  .pop-shadow-up {
-    box-shadow: 0 -4px 0 0 #000;
-  }
-
-  /* Feedback tátil "quadrinho" para elementos clicáveis. */
-  .pop-press {
-    transition:
-      transform 120ms ease,
-      box-shadow 120ms ease;
-  }
-
-  .pop-press:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 0 #000;
-  }
-
-  .pop-press:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 0 #000;
+  /* Integra o recorte PNG dos mascotes ao fundo claro sem caixa visível. */
+  .mascot-blend {
+    mix-blend-mode: multiply;
   }
 }
 
-/* Respeita quem prefere menos movimento no sistema. */
 @media (prefers-reduced-motion: reduce) {
-  .pop-press,
-  .pop-press:hover,
-  .pop-press:active {
-    transform: none;
-    transition: none;
+  html {
+    scroll-behavior: auto;
   }
 }

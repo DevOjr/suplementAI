@@ -20,7 +20,7 @@ interface PopInProps {
  * primeiro paint). A animação é só uma camada de polimento por cima.
  *
  * - Entrada escalonada (fade + slide curto) conforme `index`.
- * - Feedback tátil estilo quadrinho ao toque (`whileTap`).
+ * - Feedback tátil sutil ao toque (`whileTap` em escala).
  * - Respeita `prefers-reduced-motion`.
  */
 export function PopIn({ children, index = 0, className }: PopInProps) {
@@ -40,7 +40,7 @@ export function PopIn({ children, index = 0, className }: PopInProps) {
         delay: Math.min(index * 0.06, 0.42),
         ease: "easeOut",
       }}
-      whileTap={{ x: 2, y: 2 }}
+      whileTap={{ scale: 0.985 }}
     >
       {children}
     </motion.div>
