@@ -58,28 +58,29 @@ Métricas de sucesso do MVP (sem baseline ainda):
 2. Todas as rotas renderizam em viewport mobile sem quebra de layout.
 3. O custo por dose é o maior destaque visual do `ProductCard`.
 4. Todo CTA para loja usa `/api/out/[offerId]`, `target="_blank"` e `rel="nofollow sponsored noopener"`.
-5. Oferta inexistente em `/api/out/[offerId]` retorna `404`.
+5. Oferta inexistente em `/api/out/[offerId]` redireciona (302) para `/produtos`.
 6. Nenhum IP é armazenado em texto puro.
 7. `.env*` e `node_modules/` e `.next/` ignorados pelo Git.
 
 ---
 
-## 3. Fase 2 — Backlog registrado (visão futura)
+## 3. Fase 2 — Execução em andamento
 
 Ordenado por prioridade sugerida. A ordem é ajustável conforme oportunidade.
 
-### 3.1 Persistência real (prioridade alta)
+### 3.1 Persistência real — DONE
 
-- Adicionar Prisma ORM + PostgreSQL (Supabase).
-- Migrar o mock para seed do banco.
-- Modelos: `Category`, `Product`, `Offer`, `ClickEvent` (ver `docs/ARCHITECTURE.md`).
+- Prisma ORM + PostgreSQL (Supabase) provisionados (região `sa-east-1`).
+- Mock migrado para seed idempotente do banco (`prisma/seed.ts`).
+- Modelos aplicados: `Category`, `Product`, `Offer`, `ClickEvent` (ver `docs/ARCHITECTURE.md`).
+- Catálogo lido do banco com fallback seguro para o mock.
 - Escopo de commit: `db`.
 
-### 3.2 Tracking real de cliques (prioridade alta)
+### 3.2 Tracking real de cliques — DONE
 
-- Persistir `ClickEvent` em `/api/out/[offerId]` antes do redirect.
-- Hash de IP com SHA-256 + `IP_HASH_SALT` (nunca IP puro).
-- Painel simples de agregação por loja e produto.
+- `ClickEvent` persistido em `/api/out/[offerId]` antes do redirect (não bloqueante).
+- Hash de IP com SHA-256 + `IP_HASH_SALT` (nunca IP puro) + filtro de bots.
+- Pendente: painel de agregação por loja e produto.
 - Escopo de commit: `tracking`.
 
 ### 3.3 Coleta de afiliados (prioridade média)
@@ -119,6 +120,6 @@ Ordenado por prioridade sugerida. A ordem é ajustável conforme oportunidade.
 ## 5. Pendências conhecidas
 
 - Substituir os SVGs de produto por imagens reais.
-- Definir `IP_HASH_SALT` no ambiente antes de ligar o tracking.
+- Construir o painel de agregação de `ClickEvent` (por loja e produto).
 - Definir baseline de métricas antes de propor metas.
 - Validar requisitos de disclosure de afiliado por loja.

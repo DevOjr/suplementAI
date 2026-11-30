@@ -1,6 +1,6 @@
 # ARCHITECTURE — SuplementAI
 
-Documento vivo de arquitetura. Descreve o frontend da Fase 1 (MVP), a modelagem de dados alvo e o fluxo de redirecionamento/tracking.
+Documento vivo de arquitetura. Descreve o frontend, a camada de dados (Prisma + Supabase) e o fluxo de redirecionamento/tracking.
 
 Última atualização: 2026-11-30
 
@@ -8,31 +8,35 @@ Documento vivo de arquitetura. Descreve o frontend da Fase 1 (MVP), a modelagem 
 
 ## 1. Visão geral
 
-O MVP é uma aplicação **Next.js 15 (App Router)** com renderização majoritariamente server-side, sem banco de dados e sem estado persistente. Os dados vêm de um **mock tipado** que espelha a modelagem alvo do Prisma, para que a migração da Fase 2 não exija reescrita de componentes.
+A aplicação é **Next.js 15 (App Router)** com renderização server-side e persistência em **PostgreSQL (Supabase) via Prisma ORM**. O catálogo (categorias, produtos e ofertas) é lido do banco em tempo de renderização, com **fallback seguro** para o mock tipado caso o banco esteja temporariamente inacessível ou ainda não tenha sido populado.
 
 ```
 Visitante (mobile)
       │
       ▼
-Next.js App Router  ──►  src/data/mock-products.ts   (fonte de dados do MVP)
-      │                   src/lib/pricing.ts          (cálculo puro de preço)
-      │                   src/types/supplement.ts     (contratos de domínio)
+Next.js App Router  ──►  src/lib/catalog.ts  ──►  Prisma  ──►  PostgreSQL (Supabase)
+      │                    │ fallback se o banco falhar
+      │                    └──►  src/data/mock-products.ts   (catálogo de referência)
+      │                    src/lib/pricing.ts                (cálculo puro de preço)
+      │                    src/types/supplement.ts           (contratos de domínio)
       ▼
 ProductCard / Ficha do produto
       │  CTA
       ▼
-GET /api/out/[offerId]  ──►  302 Location: <url da loja>
-                        └──►  Cache-Control: no-store
+GET /api/out/[offerId]  ──►  Prisma: busca a Offer pelo id
+                        ├──►  ClickEvent (ipHash SHA-256 + salt, userAgent, referer, UTMs)
+                        └──►  302 Location: <affiliateUrl>  +  Cache-Control: no-store
 ```
 
 Limites de confiança:
 
-- O **conteúdo do catálogo** (nome, marca, preço, descrição) é dado não confiável de origem externa e deve ser tratado como texto simples, nunca como HTML.
-- A **rota de saída** é a única superfície que executa ação externa (redirect). É o lugar onde o tracking entra na Fase 2.
+- O **conteúdo do catálogo** (nome, marca, preço, descrição) é dado de origem externa e deve ser tratado como texto simples, nunca como HTML.
+- A **rota de saída** é a única superfície que executa ação externa (redirect) e a única que grava dados de clique.
+- O **destino do redirect** nunca vem do cliente — apenas do registro da oferta persistido — o que impede open redirect.
 
 ---
 
-## 2. Camadas do frontend
+## 2. Camadas
 
 | Camada | Pasta | Responsabilidade |
 |---|---|---|
@@ -40,69 +44,77 @@ Limites de confiança:
 | Componentes de produto | `src/components/` | `ProductCard`, `Navbar`, `Footer`, controles de catálogo |
 | Design system | `src/components/ui/` | Primitivos no padrão shadcn/ui (button, badge, card, select, input, separator) |
 | Domínio | `src/types/` | Contratos `Category`, `Product`, `Offer` |
-| Dados | `src/data/` | Mock tipado do catálogo |
+| Dados (leitura) | `src/lib/catalog.ts` | Consultas Prisma + regras de melhor oferta, custo por dose, filtro e ordenação |
+| Dados (fallback) | `src/data/mock-products.ts` | Catálogo de referência usado quando o banco não responde |
+| Banco | `src/lib/prisma.ts` | Cliente Prisma singleton |
+| Analytics | `src/lib/analytics.ts` | `hashIp` (SHA-256 + salt), extração de IP e filtro de bots |
 | Utilitários | `src/lib/` | `pricing.ts` (funções puras), `utils.ts` (`cn`) |
+| Schema/seed | `prisma/` | `schema.prisma` e `seed.ts` (idempotente) |
 
 ### 2.1 Regra de fronteira
 
-- Páginas **não** calculam preço. Elas chamam `calculateCostPerDose` e `formatBRL`.
+- Páginas **não** calculam preço nem consultam o banco diretamente: usam `src/lib/catalog.ts`.
+- Páginas **não** acessam `prisma` fora de `catalog.ts` e do route handler de saída.
 - Componentes de UI não conhecem o domínio; recebem props tipadas.
 - Nenhum componente monta link direto para loja. Sempre `/api/out/[offerId]`.
+- O banco é sempre lido com `try/catch`: falha de banco cai no mock e **nunca** derruba a página.
 
 ---
 
 ## 3. Modelagem de dados
 
-### 3.1 Estado atual (MVP)
+### 3.1 Estado atual (banco real)
 
-Mock tipado em `src/data/mock-products.ts`, com os mesmos campos do schema alvo.
+Schema Prisma aplicado no Supabase (`prisma/schema.prisma`), populado por `prisma/seed.ts` (idempotente, `upsert` por `slug`). Os mesmos 4 modelos alimentam a vitrine.
 
-### 3.2 Schema alvo (Prisma — Fase 2)
+### 3.2 Schema Prisma (vigente)
 
 ```prisma
 model Category {
-  id        String    @id @default(cuid())
-  slug      String    @unique
-  name      String
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
   description String
-  products  Product[]
-  createdAt DateTime  @default(now())
+  products    Product[]
+  createdAt   DateTime  @default(now())
 }
 
 model Product {
-  id              String    @id @default(cuid())
-  slug            String    @unique
+  id              String   @id @default(cuid())
   name            String
+  slug            String   @unique
   brand           String
   description     String
   imageUrl        String
-  totalServings   Int       // quantidade de doses no pote
-  servingSizeDesc String    // "3g", "30g", "3 cápsulas"
-  badge           String?   // selo semântico de curadoria
+  badge           String?
+  totalServings   Int
+  servingSizeDesc String
   rating          Float
   reviewCount     Int
+  isActive        Boolean  @default(true)
   categoryId      String
-  category        Category  @relation(fields: [categoryId], references: [id])
+  category        Category @relation(fields: [categoryId], references: [id])
   offers          Offer[]
-  createdAt       DateTime  @default(now())
-  updatedAt       DateTime  @updatedAt
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   @@index([categoryId])
 }
 
 model Offer {
-  id           String    @id @default(cuid())
+  id           String       @id @default(cuid())
+  storeName    String       // "Shopee" | "Mercado Livre" | "Amazon"
+  priceInCents Int          // dinheiro SEMPRE em centavos
+  affiliateUrl String
+  isBestOffer  Boolean      @default(true)
+  inStock      Boolean      @default(true)
   productId    String
-  product      Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
-  store        String    // "Shopee" | "Mercado Livre" | "Amazon"
-  url          String
-  priceInCents Int       // dinheiro SEMPRE em centavos
-  inStock      Boolean   @default(true)
-  collectedAt  DateTime  @default(now())
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
   clicks       ClickEvent[]
+  updatedAt    DateTime     @updatedAt
 
   @@index([productId])
-  @@index([store])
+  @@index([storeName])
 }
 
 model ClickEvent {
@@ -112,12 +124,16 @@ model ClickEvent {
   ipHash      String   // SHA-256(ip + IP_HASH_SALT) — nunca IP puro
   userAgent   String?
   referer     String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
   createdAt   DateTime @default(now())
 
-  @@index([offerId])
-  @@index([createdAt])
+  @@index([offerId, createdAt])
 }
 ```
+
+> A identidade usada nos CTAs (`/api/out/{offerId}`) é `Offer.id`. O seed grava ofertas com ids estáveis (`{slug-do-produto}-{loja}`), de modo que os links do catálogo e do banco coincidem.
 
 ### 3.3 Decisões de modelagem
 
@@ -127,18 +143,22 @@ model ClickEvent {
 | `totalServings` separado de `servingSizeDesc` | Permite cálculo exato e exibição contextual da dose |
 | Preço na `Offer`, não no `Product` | O mesmo produto varia de preço por loja; a comparação é por oferta |
 | `badge` como `String?` no `Product` | Selo é curadoria editorial, não regra de negócio rígida |
+| `isActive` no `Product` | Permite retirar um produto da vitrine sem apagar histórico |
 | `ClickEvent` separado da `Offer` | Permite agregação e retenção independentes dos dados comerciais |
+| `@@index([offerId, createdAt])` | Otimiza a agregação de cliques por oferta e período |
 
 ---
 
 ## 4. Fluxo de redirecionamento e tracking
 
-### 4.1 Fase 1 (atual)
+### 4.1 Fluxo vigente
 
 1. O CTA do `ProductCard`/ficha aponta para `/api/out/{offerId}` com `target="_blank"` e `rel="nofollow sponsored noopener"`.
-2. A rota `GET /api/out/[offerId]` busca a oferta no mock.
-3. Oferta encontrada → `302` para `offer.url` com `Cache-Control: no-store`.
-4. Oferta não encontrada → `404` com JSON de erro. Nunca redireciona.
+2. A rota `GET /api/out/[offerId]` busca a `Offer` no PostgreSQL via Prisma.
+3. **Oferta encontrada**
+   - registra `ClickEvent` (não bloqueante) e responde `302` para `offer.affiliateUrl` com `Cache-Control: no-store`.
+4. **Oferta não encontrada** → `302` para `/produtos` (mantém o usuário no funil; nunca um beco sem saída).
+5. **Banco indisponível** → fallback para o catálogo de referência; se a oferta existir no mock, redireciona sem persistir clique.
 
 ```ts
 export async function GET(
@@ -146,24 +166,18 @@ export async function GET(
   { params }: { params: Promise<{ offerId: string }> },
 ) {
   const { offerId } = await params;
-  const offer = findOfferById(offerId);
-  if (!offer) {
-    return NextResponse.json({ error: "Oferta não encontrada" }, { status: 404 });
-  }
-  return NextResponse.redirect(offer.url, {
-    status: 302,
-    headers: { "Cache-Control": "no-store" },
-  });
+  // 1) busca a oferta no banco; 2) registra ClickEvent em try/catch não bloqueante;
+  // 3) responde 302 para offer.affiliateUrl com Cache-Control: no-store.
 }
 ```
 
-### 4.2 Fase 2 (planejado)
+### 4.2 Tracking (LGPD)
 
-1. Antes do redirect, persistir `ClickEvent`.
-2. `ipHash = sha256(requestIp + process.env.IP_HASH_SALT)` — IP em texto puro nunca é gravado.
-3. Registrar `userAgent` e `referer` de forma limitada.
-4. Falha no tracking **não** pode bloquear o redirect (fire-and-forget com tratamento de erro).
-5. Agregação posterior por loja, produto e período.
+- `ipHash = sha256(IP_HASH_SALT + ":" + ip)` — o IP em texto puro **nunca** é gravado.
+- O IP é lido de `x-forwarded-for` / `x-real-ip` (a Vercel envia `x-forwarded-for`).
+- `userAgent`, `referer` e UTMs (`utm_source`, `utm_medium`, `utm_campaign`) são registrados de forma mínima.
+- User-agents de bot/crawler são filtrados e não geram clique.
+- **Falha no tracking não bloqueia o redirect**: o `create` roda em `try/catch` e apenas loga no console.
 
 ### 4.3 Notas de segurança do redirect
 
@@ -175,9 +189,10 @@ export async function GET(
 
 ## 5. Renderização e performance
 
-- Páginas de catálogo e produto são **Server Components** por padrão.
-- Apenas os controles de catálogo (`CatalogControls`) são client components, por dependerem de interação.
-- Sem `next/font/google`: o MVP usa a pilha de fontes do sistema para não depender de rede no build.
+- Páginas de catálogo e produto são **Server Components**; consultam o banco via `src/lib/catalog.ts`.
+- `/`, `/produtos` e `/produtos/[slug]` usam `revalidate = 60` (ISR): os preços são lidos do banco e revalidados a cada minuto.
+- Apenas `CatalogControls` é client component, por depender de interação.
+- Sem `next/font/google`: o app usa a pilha de fontes do sistema para não depender de rede no build.
 - Imagens de produto são SVGs locais em `public/images/products/`, servidos por `next/image`.
 - Os parâmetros de rota no Next 15 são assíncronos (`Promise`), inclusive em route handlers.
 
@@ -185,16 +200,19 @@ export async function GET(
 
 ## 6. Variáveis de ambiente
 
-| Variável | Fase | Uso |
+| Variável | Obrigatória | Uso |
 |---|---|---|
-| `IP_HASH_SALT` | Fase 2 | Salt do hash de IP no tracking |
+| `DATABASE_URL` | Sim | Conexão via pooler do Supabase (pgbouncer, 6543) usada em runtime |
+| `DIRECT_URL` | Sim | Conexão direta (5432) usada por migrations e `prisma db push` |
+| `NEXT_PUBLIC_SITE_URL` | Recomendada | URL pública do site (metadata, links canônicos) |
+| `IP_HASH_SALT` | Sim (tracking) | Salt do hash SHA-256 do IP no tracking de cliques |
 
-Nenhuma variável é obrigatória para rodar o MVP.
+Segredos vivem em `.env` (local) — nunca versionado. O `.env.example` documenta o formato sem valores reais.
 
 ---
 
 ## 7. Evolução
 
-- **Fase 2:** substituir `src/data/mock-products.ts` por consultas Prisma, mantendo as assinaturas dos componentes.
-- **Fase 2:** ativar tracking em `/api/out/[offerId]` sem alterar o contrato da rota.
+- **Coleta de afiliados:** importação assistida de preços por loja (sem scraping).
+- **Painel de métricas:** agregação de `ClickEvent` por loja, produto e período.
 - **Fase 2+:** camada 3D e multiagente de marketing, sobre a mesma modelagem de dados.
