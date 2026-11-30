@@ -81,8 +81,8 @@ export default async function ProdutosPage({ searchParams }: CatalogPageProps) {
 
       {result.length > 0 ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {result.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {result.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       ) : (
