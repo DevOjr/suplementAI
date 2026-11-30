@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calculator, ExternalLink, Star } from "lucide-react";
 
+import { ProductStickyCtaLoader } from "@/components/product-sticky-cta-loader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -64,7 +65,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const bestPrice = bestOffer?.priceInCents ?? 0;
 
   return (
-    <div className="container space-y-8 py-10">
+    <div className="container space-y-8 py-10 pb-28 md:pb-10">
       <Button asChild variant="ghost" size="sm" className="-ml-2">
         <Link href="/produtos">
           <ArrowLeft className="h-4 w-4" />
@@ -73,7 +74,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Button>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg border bg-card">
+        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border-2 border-black bg-brand-cream shadow-[4px_4px_0_0_#000]">
           <Image
             src={product.imageUrl}
             alt={`${product.name} — ${product.brand}`}
@@ -83,7 +84,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             priority
           />
           {product.badge ? (
-            <Badge variant="warning" className="absolute left-4 top-4 shadow-sm">
+            <Badge variant="warning" className="absolute left-4 top-4">
               {product.badge}
             </Badge>
           ) : null}
@@ -121,27 +122,28 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.description}
           </p>
 
-          <div className="rounded-lg bg-dose-soft px-5 py-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-dose">
+          {/* Destaque principal: custo por dose acima do preço total do pote. */}
+          <div className="rounded-2xl border-2 border-black bg-brand-yellow px-5 py-4 shadow-[4px_4px_0_0_#000]">
+            <p className="text-xs font-bold uppercase tracking-wide text-black/70">
               Custo por dose
             </p>
-            <p className="flex items-baseline gap-1 text-dose">
-              <span className="text-4xl font-extrabold tabular-nums">
+            <p className="flex items-baseline gap-1 text-black">
+              <span className="text-5xl font-extrabold leading-none tabular-nums">
                 {formatBRL(costPerDose)}
               </span>
               <span className="text-base font-bold">/ dose</span>
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="mt-1 text-xs font-semibold text-black/70">
               {product.totalServings} doses por pote · dose de{" "}
               {product.servingSizeDesc}
             </p>
           </div>
 
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">
+            <span className="text-foreground/70">
               Menor preço encontrado
             </span>
-            <span className="text-lg font-bold tabular-nums">
+            <span className="text-lg font-bold tabular-nums text-foreground/70">
               {formatBRL(bestPrice)}
             </span>
           </div>
@@ -171,21 +173,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </div>
 
-      <Card>
+      <Card className="rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#000]">
         <CardContent className="space-y-3 p-6">
           <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-dose" />
-            <h2 className="text-lg font-bold">Como calculamos</h2>
+            <Calculator className="h-5 w-5 text-brand-royal" />
+            <h2 className="text-lg font-extrabold">Como calculamos</h2>
           </div>
           <p className="text-sm text-muted-foreground">
             Dividimos o preço do pote pela quantidade de doses informada pelo
             fabricante. É a única forma honesta de comparar produtos com
             tamanhos e porções diferentes.
           </p>
-          <div className="rounded-lg border bg-muted/40 px-4 py-3 font-mono text-sm">
+          <div className="rounded-xl border-2 border-black bg-brand-cream px-4 py-3 font-mono text-sm">
             {formatBRL(bestPrice)} ÷ {product.totalServings} doses (
             {product.servingSizeDesc}) ={" "}
-            <span className="font-bold text-dose">
+            <span className="font-bold text-foreground">
               {formatBRL(costPerDose)} por dose
             </span>
           </div>
@@ -209,7 +211,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             const isBest = offer.id === bestOffer?.id;
 
             return (
-              <Card key={offer.id} className={isBest ? "border-dose/40" : undefined}>
+              <Card
+                key={offer.id}
+                className={`rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#000]${
+                  isBest ? " bg-brand-yellow/20" : ""
+                }`}
+              >
                 <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -252,6 +259,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
           definidos pela loja e podem mudar a qualquer momento.
         </p>
       </section>
+
+      {/* Sticky CTA mobile — só no cliente, reforça o custo por dose. */}
+      {bestOffer ? (
+        <ProductStickyCtaLoader
+          offerId={bestOffer.id}
+          ctaLabel="Ver oferta"
+          costPerDoseLabel={formatBRL(costPerDose)}
+          servingSizeDesc={product.servingSizeDesc}
+        />
+      ) : null}
     </div>
   );
 }
