@@ -75,6 +75,14 @@ Estética de vitrine moderna, fluida e luminosa. **O neobrutalismo está proibid
 - Aplicar **sempre sobre superfície branca pura (`#FFFFFF`)** com `mix-blend-multiply` (utilitário `.mascot-blend`), eliminando qualquer borda ou caixa de fundo visível.
 - Tamanho equilibrado e contido (`w-24 h-24` a `w-28 h-28` em cards) com `object-contain`; evitar degradês amarelos atrás do recorte.
 - Micro-animação apenas sutil (hover lift de ~`-4px`), sempre respeitando `prefers-reduced-motion`.
+- No hub `/blog`, os retratos oficiais desejados são `avatar-nutricao.png`, `avatar-ofertas.png` e `avatar-treino.png`. Até a exportação do Figma, usar apenas os mascotes locais correspondentes e manter a pendência documentada; não apresentar substitutos como exports oficiais.
+
+### 4.3 Central educativa de agentes
+
+- A interface `/blog` oferece agentes estruturados de suplementação, comparação do catálogo e treino educativo; deixar explícito que não há provedor generativo conectado enquanto essa integração não existir.
+- Nutrição e treino fornecem informação geral, sem diagnóstico nem prescrição individual. Manter aviso visível e, em toda divisão de treino, incluir: **"Aviso: Sugestão educativa gerada por IA. Não substitui prescrição individualizada — valide os exercícios, séries e cargas com um Profissional de Educação Física (CREF) ou médico."**
+- Recomendações de produto usam informações do catálogo, `formatBRL` e `calculateCostPerDose`; navegação fica em `/produtos/${product.slug}`.
+- Não enviar mensagens para serviços externos sem integração, transparência de privacidade e validação explícita.
 
 ## 5. Hierarquia de CRO, logo e provas de confiança
 
@@ -85,7 +93,7 @@ Estética de vitrine moderna, fluida e luminosa. **O neobrutalismo está proibid
 
 ### 5.2 Logo e wordmark
 
-- Emblema `logo-badge.png` na Navbar com **mínimo `44px` de altura** no mobile e `48px` no desktop — legibilidade total, sem bordas extras nem padding que espremam a ilustração.
+- Emblema `logo-icon.png` na Navbar com **44px** no mobile e **52px** no desktop — legibilidade total, sem bordas extras nem padding que espremam a ilustração. Enquanto a exportação oficial estiver pendente, `logo-badge.png` é apenas fallback temporário.
 - Wordmark **SuplementAI** em `text-xl sm:text-2xl font-extrabold tracking-tight`, com "AI" em Azul Royal `#2F64D6` para leitura instantânea.
 
 ### 5.3 Integridade de links
@@ -99,7 +107,7 @@ Estética de vitrine moderna, fluida e luminosa. **O neobrutalismo está proibid
 - Disclosure de afiliado visível e próximo aos CTAs (e no rodapé).
 - Sem "preço de" falso, sem contadores artificiais, sem urgência enganosa.
 
-## 6. Orçamento técnico: Three.js / WebGL (`HeroSupplementScene`)
+## 6. Orçamento técnico: Three.js / WebGL (`ScrollSupplementStage`)
 
 ### 6.1 Client Component + dynamic (obrigatório)
 
@@ -123,6 +131,8 @@ const Hero3D = dynamic(() => import("@/components/hero-3d"), {
 - Iluminação **local e leve** (`ambientLight`, `directionalLight`, `hemisphereLight`, luzes pontuais) — **proibido baixar HDR externo pela rede**.
 - Geometrias leves e materiais simples; `dispose()` adequado de recursos (o R3F já descarta geometrias/materiais ao desmontar).
 - Cenas 3D nunca podem bloquear o FCP nem travar smartphones intermediários.
+- Na coreografia de scroll, manter o Canvas em palco sticky apenas em telas grandes, sincronizar marcos com `IntersectionObserver`, pausar/desmontar o Canvas quando o palco estiver fora da viewport e não chamar `setState` dentro de `useFrame` ou em handlers de scroll contínuo.
+- Valores/escala comparativa devem vir de dados reais do catálogo; identificar a cena como ilustração e não distorcer ou inventar preço.
 
 ### 6.3 Acessibilidade e movimento
 
@@ -135,7 +145,11 @@ const Hero3D = dynamic(() => import("@/components/hero-3d"), {
 
 | Arquivo | Papel | Aplicação |
 |---|---|---|
-| `logo-badge.png` | Emblema oficial da marca | Navbar (`h-11 w-11` / `h-12 w-12`) e Footer (`h-10 w-10`), `object-contain` |
+| `logo-icon.png` | Emblema oficial sem texto miúdo (export Figma pendente) | Navbar e Footer (`h-11 w-11` / `sm:h-[52px] sm:w-[52px]`), `object-contain` |
+| `logo-badge.png` | Emblema anterior com texto incorporado | Fallback temporário até a exportação do `logo-icon.png` |
+| `avatar-nutricao.png` | Retrato oficial do agente de nutrição (export Figma pendente) | Hub `/blog`, card branco + `mix-blend-multiply` |
+| `avatar-ofertas.png` | Retrato oficial do agente de ofertas (export Figma pendente) | Hub `/blog`, card branco + `mix-blend-multiply` |
+| `avatar-treino.png` | Retrato oficial do agente de treino (export Figma pendente) | Hub `/blog`, card branco + `mix-blend-multiply` |
 | `mascote-cientista.png` | Apoio ao critério "Cálculo Real por Dose" | Card branco + `mix-blend-multiply` |
 | `mascote-ofertas.png` | Apoio ao critério "Monitoramento de Menor Preço" | Card branco + `mix-blend-multiply` |
 | `mascote-coach.png` | Apoio ao critério "Pureza e Concentração" | Card branco + `mix-blend-multiply` |
