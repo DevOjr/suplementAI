@@ -1,23 +1,30 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Dumbbell, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
 
 export function Footer() {
   return (
-    <footer className="border-t bg-card">
+    <footer className="border-t-2 border-black bg-brand-cream">
       <div className="container space-y-6 py-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-2">
+          <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Dumbbell className="h-4 w-4" />
+              <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg border-2 border-black bg-brand-yellow shadow-[2px_2px_0_0_#000]">
+                <Image
+                  src="/images/brand/logo-badge.png"
+                  alt="SuplementAI"
+                  fill
+                  sizes="32px"
+                  className="object-cover"
+                />
               </span>
               <span className="text-sm font-extrabold tracking-tight">
-                Suplement<span className="text-dose">AI</span>
+                Suplement<span className="text-brand-pink">AI</span>
               </span>
             </div>
-            <p className="max-w-sm text-sm text-muted-foreground">
+            <p className="max-w-sm text-sm text-foreground/70">
               Comparador de suplementos por custo por dose. Curadoria técnica
               para você pagar menos por cada dose, e não pelo pote.
             </p>
@@ -26,30 +33,32 @@ export function Footer() {
           <nav className="flex flex-col gap-2 text-sm">
             <Link
               href="/produtos"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
             >
               Catálogo
             </Link>
             <Link
               href="/blog"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
             >
               Blog
             </Link>
             <Link
               href="/produtos?ordenar=cost-per-dose"
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
             >
               Menor custo por dose
             </Link>
           </nav>
         </div>
 
-        <Separator />
+        <Separator className="bg-black" />
 
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
-          <p className="font-semibold">Aviso de afiliado</p>
-          <p>
+        <div className="rounded-2xl border-2 border-black bg-brand-yellow p-4 text-xs leading-relaxed text-black shadow-[3px_3px_0_0_#000]">
+          <p className="font-extrabold uppercase tracking-wide">
+            Aviso de afiliado
+          </p>
+          <p className="mt-1 font-medium">
             O SuplementAI participa de programas de afiliados da Shopee, do
             Mercado Livre e da Amazon. Podemos receber comissão pelas compras
             realizadas a partir dos nossos links, sem nenhum custo adicional
@@ -58,7 +67,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-start gap-2 text-xs text-muted-foreground">
+        <div className="flex items-start gap-2 text-xs text-foreground/70">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             Privacidade e LGPD: não coletamos dados pessoais identificáveis. Os
@@ -68,7 +77,7 @@ export function Footer() {
           </p>
         </div>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-foreground/60">
           © {new Date().getFullYear()} SuplementAI. Projeto de vitrine de
           afiliados. Não vendemos, não processamos pagamentos e não prestamos
           orientação nutricional ou médica.
