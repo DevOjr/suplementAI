@@ -2,7 +2,7 @@
 
 Documento vivo de escopo e execução. Registra o que já foi **concluído**, o que está **em andamento** e o **backlog** futuro.
 
-Última atualização: 2026-11-30
+Última atualização: 2026-12-01
 
 ---
 
@@ -97,36 +97,48 @@ Marco: transformar a vitrine publicada em canal de receita por afiliados.
 
 ---
 
-## 6. Backlog Fase 2
+## 6. Evolução Visual & CRO (Em Andamento — Designer_Suplementai)
+
+Frente paralela ao Go-to-Market, conduzida **exclusivamente** pelo agente `Designer_Suplementai`, focada em conversão (CRO) e percepção de valor. Não bloqueia a Etapa 4 e não altera o escopo de domínio (centavos, `/api/out/[offerId]`, LGPD).
+
+- Apresentação imersiva 3D/WebGL (`three`, `@react-three/fiber`, `@react-three/drei`) no destaque de produtos.
+- Animações e microinterações de UI (`framer-motion`) para hierarquia e feedback mobile-first.
+- Imagens reais dos produtos, substituindo os SVGs do MVP.
+
+Regras de implementação (alinhadas a `AGENTS.md` §3.1):
+
+- Bibliotecas criativas de UI/3D são permitidas **exclusivamente** na camada visual sob responsabilidade do `Designer_Suplementai`.
+- Todo componente que use essas bibliotecas é Client Component (`"use client"`) carregado via `next/dynamic` (`{ ssr: false }`).
+- Obrigatório fallback leve, preservando performance mobile e o build SSR.
+- O custo por dose continua sendo o maior destaque visual do `ProductCard`.
+
+---
+
+## 7. Backlog Fase 2
 
 Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em produção sem uma etapa explícita.
 
-### 6.1 Evolução visual (prioridade média)
-
-- Apresentação imersiva 3D/WebGL (Three.js) dos produtos.
-- Imagens reais dos produtos (substituindo os SVGs do MVP).
-
-### 6.2 Orquestração multiagente de marketing e conteúdo (prioridade baixa nesta fase)
+### 7.1 Orquestração multiagente de marketing e conteúdo (prioridade baixa nesta fase)
 
 - Agentes de conteúdo, curadoria e captação comercial.
 - Depende de catálogo real e de volume de conteúdo.
 
-### 6.3 Blog com artigos e laudos
+### 7.2 Blog com artigos e laudos
 
 - Guias e análises baseadas em laudos.
 - Páginas de categoria indexáveis.
 
-### 6.4 Histórico de preços
+### 7.3 Histórico de preços
 
 - Persistir a evolução de `priceInCents` por oferta e exibir a variação na ficha do produto.
 
-### 6.5 Painel de métricas
+### 7.4 Painel de métricas
 
 - Agregação de `ClickEvent` por loja, produto e período.
 
 ---
 
-## 7. Itens proibidos nesta fase (trava de escopo)
+## 8. Itens proibidos nesta fase (trava de escopo)
 
 - Carrinho, checkout, cupom, pagamento.
 - Login, cadastro ou qualquer autenticação.
@@ -136,23 +148,26 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 - `next/font/google` ou qualquer recurso que exija rede no `npm run build`.
 - Integração automática com APIs de lojas (scraping proibido).
 
+> Bibliotecas de UI/3D/animação **não** são proibidas: são permitidas apenas na camada visual sob supervisão do `Designer_Suplementai`, conforme `AGENTS.md` §3.1 e a Seção 6 deste plano.
+
 ---
 
-## 8. Riscos
+## 9. Riscos
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
 | Preços desatualizados | Perda de confiança | Coleta manual registrada como pendência; exibir data de coleta |
 | Dados mock confundidos com reais | Decisão errada do usuário | Fallback explícito e aviso em `AGENTS.md` |
 | Comparação injusta entre produtos não equivalentes | Curadoria ruim | Sempre exibir `servingSizeDesc` junto do custo por dose |
-| Crescimento de escopo (3D, CMS, login) | Atraso da receita | Trava de escopo em `AGENTS.md` e neste documento |
+| Crescimento de escopo (CMS, login, carrinho) | Atraso da receita | Trava de escopo em `AGENTS.md` e neste documento |
+| Peso e regressão de performance da camada visual (3D/animação) | Queda de conversão mobile | Bibliotecas visuais restritas ao `Designer_Suplementai`, com Client Components via `next/dynamic` e fallback leve |
 | Link de afiliado placeholder em produção | Receita perdida | Etapa 4 substitui os `affiliateUrl` antes da divulgação |
 
 ---
 
-## 9. Pendências conhecidas
+## 10. Pendências conhecidas
 
-- Substituir os SVGs de produto por imagens reais.
+- Substituir os SVGs de produto por imagens reais (frente Evolução Visual & CRO).
 - Construir o painel de agregação de `ClickEvent` (por loja e produto).
 - Definir baseline de métricas antes de propor metas.
 - Validar requisitos de disclosure de afiliado por loja.

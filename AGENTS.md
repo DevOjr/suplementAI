@@ -22,13 +22,16 @@ Vitrine de afiliados que compara suplementos alimentares de academia vendidos em
 
 ## 3. Trava de escopo do MVP — PROIBIDO nesta fase
 
-- Bibliotecas 3D (Three.js, WebGL, React Three Fiber).
 - CMS (Contentful, Sanity, Strapi) e MDX.
 - NextAuth, Clerk, Auth.js ou qualquer autenticação de usuário.
 - Biblioteca pesada de gráficos (Recharts, Chart.js, D3).
 - Cache distribuído, filas ou workers (Redis, Kafka, BullMQ).
 - `next/font/google` ou qualquer recurso que exija rede no momento do `npm run build`.
 - Carrinho, checkout, cupom ou fluxo de pagamento.
+
+### 3.1 Camada visual ampliada (permitida sob supervisão)
+
+Bibliotecas criativas de UI, animação e 3D (`three`, `@react-three/fiber`, `@react-three/drei`, `framer-motion`) são permitidas **exclusivamente** na camada visual sob responsabilidade do agente `Designer_Suplementai`, devendo sempre usar Client Components (`"use client"`) com `next/dynamic` (`{ ssr: false }`) e fallback leve para preservar performance mobile e build SSR.
 
 Qualquer necessidade fora deste escopo deve ser registrada como **backlog da Fase 2** em `docs/PROJECT_PLAN.md`, não implementada agora.
 

@@ -54,7 +54,7 @@ O SuplementAI é uma **vitrine de afiliados** que compara suplementos alimentare
 Premissas da Fase 1:
 
 - **Sem carrinho, sem checkout e sem login** de usuário.
-- **Sem 3D/WebGL, sem CMS e sem MDX** nesta fase.
+- **Sem CMS e sem MDX** nesta fase. Bibliotecas criativas de UI, animação e 3D são permitidas **apenas** na camada visual sob supervisão do agente `Designer_Suplementai`, via Client Components (`"use client"`) + `next/dynamic` (`{ ssr: false }`) com fallback leve (ver `AGENTS.md` §3.1).
 - O diferencial não é vender: é **comparar**. O produto ordena e explica o **custo por dose**.
 - O visitante é majoritariamente **mobile** (tráfego por redes sociais). Mobile-first é obrigatório.
 - Toda saída para loja parceira passa por `/api/out/[offerId]` com `target="_blank"` e `rel="nofollow sponsored noopener"`.
@@ -135,7 +135,7 @@ Não transforme a descoberta em uma etapa interminável.
 - Priorize curadoria real e clareza de comparação.
 - Prefira componentes simples, testáveis e substituíveis.
 - Evite dependências pesadas, microserviços e infraestrutura adicional sem necessidade.
-- Não adicione Redis, Kafka ou bibliotecas de gráficos/3D nesta fase.
+- Não adicione Redis, Kafka nem bibliotecas pesadas de gráficos nesta fase. Bibliotecas criativas de UI/animação/3D são exceção restrita à camada visual do `Designer_Suplementai` (`AGENTS.md` §3.1).
 - Avalie custo e complexidade antes de introduzir dependências.
 
 ### 6.3 Conteúdo e SEO como crescimento
@@ -216,7 +216,7 @@ Blog com guias e análises baseados em laudos — depois do catálogo.
 - **Banco real:** Prisma + Supabase (schema `Category`, `Product`, `Offer`, `ClickEvent`).
 - **Tracking real de cliques:** persistência de `ClickEvent`, agregação por loja/produto e hash de IP.
 - **Coleta de afiliados:** integração/importação de preços por loja.
-- **Evolução visual:** 3D/WebGL para apresentação de produtos.
+- **Evolução visual & CRO:** apresentação imersiva 3D/WebGL, animações de UI e imagens reais — **em andamento**, conduzida pelo `Designer_Suplementai` (ver `docs/PROJECT_PLAN.md` §6), sob as regras de `AGENTS.md` §3.1.
 - **Multiagente de marketing:** agentes de conteúdo, curadoria e captação comercial para o SuplementAI.
 
 A ordem interna da Fase 2 é ajustável conforme a oportunidade.
