@@ -1,12 +1,31 @@
 /**
- * Consultas de catálogo sobre a coleção de produtos.
+ * Camada de catálogo.
  *
- * Centraliza "melhor oferta", custo por dose por produto, filtros e
- * ordenação, para que nenhum componente recalcule essas regras.
+ * Reúne duas responsabilidades:
+ *
+ * 1. Leitura dos dados (categorias, produtos e ofertas) no PostgreSQL via
+ *    Prisma, com **fallback seguro** para o mock tipado caso o banco esteja
+ *    temporariamente inacessível ou ainda não tenha sido populado.
+ * 2. Regras puras de apresentação (melhor oferta, custo por dose, filtro e
+ *    ordenação), para que nenhum componente recalcule essas regras.
  */
 
+import type { Prisma } from "@prisma/client";
+
+import { prisma } from "@/lib/prisma";
 import { calculateCostPerDose } from "@/lib/pricing";
-import type { Offer, Product, SortOption, StoreName } from "@/types/supplement";
+import {
+  categories as mockCategories,
+  getProductBySlug as getMockProductBySlug,
+  products as mockProducts,
+} from "@/data/mock-products";
+import type {
+  Category,
+  Offer,
+  Product,
+  SortOption,
+  StoreName,
+} from "@/types/supplement";
 
 const STORE_CTA_PREPOSITION: Record<StoreName, string> = {
   Shopee: "na",
@@ -91,4 +110,132 @@ export function filterCatalog(
   });
 
   return sortCatalog(filtered, sort);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Leitura do banco (Prisma) com fallback para o mock                         */
+/* -------------------------------------------------------------------------- */
+
+type DbProduct = Prisma.ProductGetPayload<{
+  include: { offers: true; category: true };
+}>;
+
+type DbOffer = DbProduct["offers"][number];
+
+/** Converte uma linha de oferta do Prisma no contrato de domínio. */
+function toDomainOffer(offer: DbOffer): Offer {
+  return {
+    id: offer.id,
+    productId: offer.productId,
+    store: offer.storeName as StoreName,
+    url: offer.affiliateUrl,
+    priceInCents: offer.priceInCents,
+    inStock: offer.inStock,
+    // A modelagem guarda apenas `updatedAt`; usamos a data da última
+    // atualização como referência da coleta do preço.
+    collectedAt: offer.updatedAt.toISOString().slice(0, 10),
+  };
+}
+
+/** Converte uma linha de produto (com ofertas e categoria) no contrato de domínio. */
+function toDomainProduct(product: DbProduct): Product {
+  return {
+    id: product.id,
+    slug: product.slug,
+    name: product.name,
+    brand: product.brand,
+    categorySlug: product.category.slug,
+    description: product.description,
+    imageUrl: product.imageUrl,
+    totalServings: product.totalServings,
+    servingSizeDesc: product.servingSizeDesc,
+    badge: product.badge ?? undefined,
+    rating: product.rating,
+    reviewCount: product.reviewCount,
+    offers: product.offers.map(toDomainOffer),
+  };
+}
+
+/** Categorias do catálogo. Cai no mock se o banco estiver vazio/inacessível. */
+export async function fetchCategories(): Promise<Category[]> {
+  try {
+    const rows = await prisma.category.findMany({ orderBy: { name: "asc" } });
+
+    if (rows.length === 0) {
+      return mockCategories;
+    }
+
+    return rows.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      name: row.name,
+      description: row.description,
+    }));
+  } catch (error) {
+    console.error(
+      "[catalog] Falha ao ler categorias do banco; usando mock.",
+      error,
+    );
+    return mockCategories;
+  }
+}
+
+/** Produtos ativos com suas ofertas. Cai no mock se o banco estiver vazio/inacessível. */
+export async function fetchProducts(): Promise<Product[]> {
+  try {
+    const rows = await prisma.product.findMany({
+      where: { isActive: true },
+      include: { offers: true, category: true },
+      orderBy: { createdAt: "asc" },
+    });
+
+    if (rows.length === 0) {
+      return mockProducts;
+    }
+
+    return rows.map(toDomainProduct);
+  } catch (error) {
+    console.error("[catalog] Falha ao ler produtos do banco; usando mock.", error);
+    return mockProducts;
+  }
+}
+
+/** Produtos com selo de curadoria (destaques da home). */
+export async function fetchFeaturedProducts(): Promise<Product[]> {
+  const all = await fetchProducts();
+  return all.filter((product) => Boolean(product.badge));
+}
+
+/** Produto ativo por slug. Cai no mock se o banco estiver vazio/inacessível. */
+export async function fetchProductBySlug(
+  slug: string,
+): Promise<Product | undefined> {
+  try {
+    const row = await prisma.product.findFirst({
+      where: { slug, isActive: true },
+      include: { offers: true, category: true },
+    });
+
+    if (row) {
+      return toDomainProduct(row);
+    }
+  } catch (error) {
+    console.error(
+      "[catalog] Falha ao ler produto do banco; usando mock.",
+      error,
+    );
+    return getMockProductBySlug(slug);
+  }
+
+  // Banco acessível, mas produto não encontrado (ex.: seed ainda não rodou):
+  // mantém a vitrine funcional com o catálogo de referência.
+  return getMockProductBySlug(slug);
+}
+
+/** Categoria por slug. */
+export async function fetchCategoryBySlug(
+  slug: string,
+): Promise<Category | undefined> {
+  const all = await fetchCategories();
+  return all.find((category) => category.slug === slug);
 }

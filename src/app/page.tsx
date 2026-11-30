@@ -11,9 +11,16 @@ import { ProductCard } from "@/components/product-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { categories, getFeaturedProducts } from "@/data/mock-products";
-import { getBestOffer, getProductCostPerDose } from "@/lib/catalog";
+import {
+  fetchCategories,
+  fetchFeaturedProducts,
+  getBestOffer,
+  getProductCostPerDose,
+} from "@/lib/catalog";
 import { formatBRL } from "@/lib/pricing";
+
+// Revalida o catálogo a cada minuto: os preços vêm do banco e mudam.
+export const revalidate = 60;
 
 const methodology = [
   {
@@ -36,8 +43,11 @@ const methodology = [
   },
 ];
 
-export default function HomePage() {
-  const featured = getFeaturedProducts();
+export default async function HomePage() {
+  const [categories, featured] = await Promise.all([
+    fetchCategories(),
+    fetchFeaturedProducts(),
+  ]);
   const spotlight = [...featured].sort(
     (a, b) => getProductCostPerDose(a) - getProductCostPerDose(b),
   )[0];

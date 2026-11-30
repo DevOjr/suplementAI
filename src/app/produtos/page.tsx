@@ -4,9 +4,11 @@ import { SearchX } from "lucide-react";
 import { CatalogControls } from "@/components/catalog-controls";
 import { ProductCard } from "@/components/product-card";
 import { Card, CardContent } from "@/components/ui/card";
-import { categories, products } from "@/data/mock-products";
-import { filterCatalog } from "@/lib/catalog";
+import { fetchCategories, fetchProducts, filterCatalog } from "@/lib/catalog";
 import type { SortOption } from "@/types/supplement";
+
+// Revalida o catálogo a cada minuto: os preços vêm do banco e mudam.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Catálogo de suplementos",
@@ -32,6 +34,11 @@ function parseSort(value?: string): SortOption {
 
 export default async function ProdutosPage({ searchParams }: CatalogPageProps) {
   const params = await searchParams;
+
+  const [categories, products] = await Promise.all([
+    fetchCategories(),
+    fetchProducts(),
+  ]);
 
   const categoryParam = params.categoria ?? "";
   const category = categories.some((item) => item.slug === categoryParam)

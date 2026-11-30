@@ -9,18 +9,24 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import {
-  getCategoryBySlug,
-  getProductBySlug,
-  products,
-} from "@/data/mock-products";
-import { getBestOffer, getProductCostPerDose, storeCtaLabel } from "@/lib/catalog";
+  fetchCategoryBySlug,
+  fetchProductBySlug,
+  fetchProducts,
+  getBestOffer,
+  getProductCostPerDose,
+  storeCtaLabel,
+} from "@/lib/catalog";
 import { calculateCostPerDose, formatBRL } from "@/lib/pricing";
+
+// Revalida a ficha a cada minuto: preço e disponibilidade vêm do banco.
+export const revalidate = 60;
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const products = await fetchProducts();
   return products.map((product) => ({ slug: product.slug }));
 }
 
@@ -28,7 +34,7 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await fetchProductBySlug(slug);
 
   if (!product) {
     return { title: "Produto não encontrado" };
@@ -46,13 +52,13 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await fetchProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
 
-  const category = getCategoryBySlug(product.categorySlug);
+  const category = await fetchCategoryBySlug(product.categorySlug);
   const bestOffer = getBestOffer(product);
   const costPerDose = getProductCostPerDose(product);
   const bestPrice = bestOffer?.priceInCents ?? 0;
@@ -241,9 +247,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <Separator />
         <p className="text-xs text-muted-foreground">
-          Preços de referência do catálogo mock de demonstração, coletados em{" "}
-          {product.offers[0]?.collectedAt ?? "—"}. Substituir por coleta real na
-          Fase 2.
+          Preços de referência do catálogo, atualizados em{" "}
+          {product.offers[0]?.collectedAt ?? "—"}. Preço e disponibilidade são
+          definidos pela loja e podem mudar a qualquer momento.
         </p>
       </section>
     </div>
