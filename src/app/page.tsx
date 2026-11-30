@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, TrendingDown } from "lucide-react";
 
-import { MascotShowcase } from "@/components/mascot-showcase";
+import { CurationCriteria } from "@/components/curation-criteria";
 import { ProductCard } from "@/components/product-card";
 import { HeroSupplementSceneLoader } from "@/components/three/hero-supplement-scene-loader";
 import { Badge } from "@/components/ui/badge";
@@ -127,8 +127,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Vitrine viva dos 3 especialistas (mascotes oficiais). */}
-      <MascotShowcase />
+      {/* Critérios de curadoria — mascotes oficiais integrados com tom adulto. */}
+      <CurationCriteria />
 
       <section className="container py-12">
         <Card className="relative overflow-hidden border-transparent bg-gradient-to-br from-[#2F64D6] to-[#1b3f96] text-white shadow-[0_20px_50px_-24px_rgba(47,100,214,0.9)]">
