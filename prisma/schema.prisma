@@ -1,0 +1,78 @@
+// Schema Prisma do SuplementAI (Fase 2).
+//
+// Regras de domínio:
+// - Dinheiro é sempre Int em centavos (priceInCents). Nunca float.
+// - O custo por dose é derivado (priceInCents / totalServings), não é coluna.
+// - ClickEvent guarda apenas ipHash (SHA-256 + IP_HASH_SALT). Nunca IP puro.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  brand           String
+  description     String
+  imageUrl        String
+  badge           String?
+  totalServings   Int
+  servingSizeDesc String
+  rating          Float
+  reviewCount     Int
+  isActive        Boolean  @default(true)
+  categoryId      String
+  category        Category @relation(fields: [categoryId], references: [id])
+  offers          Offer[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([categoryId])
+}
+
+model Offer {
+  id           String       @id @default(cuid())
+  storeName    String
+  priceInCents Int
+  affiliateUrl String
+  isBestOffer  Boolean      @default(true)
+  inStock      Boolean      @default(true)
+  productId    String
+  product      Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  clicks       ClickEvent[]
+  updatedAt    DateTime     @updatedAt
+
+  @@index([productId])
+  @@index([storeName])
+}
+
+model ClickEvent {
+  id          String   @id @default(cuid())
+  offerId     String
+  offer       Offer    @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  ipHash      String
+  userAgent   String?
+  referer     String?
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  createdAt   DateTime @default(now())
+
+  @@index([offerId, createdAt])
+}
