@@ -6,7 +6,11 @@ import { Navbar } from "@/components/navbar";
 
 import "./globals.css";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://suplementai-five.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "SuplementAI — compare o custo por dose",
     template: "%s | SuplementAI",
