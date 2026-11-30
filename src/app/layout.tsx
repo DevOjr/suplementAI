@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+
+import { Footer } from "@/components/footer";
+import { Navbar } from "@/components/navbar";
+
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "SuplementAI — compare o custo por dose",
+    template: "%s | SuplementAI",
+  },
+  description:
+    "Comparador de suplementos por custo por dose. Descubra o menor preço real por dose de creatina, whey protein, pré-treino e ômega 3 na Shopee, Mercado Livre e Amazon.",
+  applicationName: "SuplementAI",
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0F172A",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body className="min-h-screen font-sans antialiased">
+        <div className="flex min-h-screen flex-col">
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}
