@@ -36,9 +36,11 @@ Marco: vitrine estática tipada, com mock de catálogo, rodando sem banco de dad
 | 6 | Home com hero, destaques e metodologia | DONE |
 | 7 | Catálogo `/produtos` com filtro, busca e ordenação | DONE |
 | 8 | Ficha de produto `/produtos/[slug]` com comparativo de ofertas | DONE |
-| 9 | Blog `/blog` como placeholder ("em breve") | DONE |
+| 9 | Central educativa `/blog` com três agentes estruturados | DONE |
 | 10 | Rota de saída `/api/out/[offerId]` (302 + `no-store`) | DONE |
 | 11 | Build limpo (`npm run build`) | DONE |
+| 12 | API local `/api/agents/chat` com comparação real do catálogo e fluxo de treino educativo | DONE |
+| 13 | Scrollytelling 3D da metodologia com fallback e pausa fora do viewport | DONE |
 
 ### 2.1 Critérios de aceite do MVP
 
@@ -101,9 +103,11 @@ Marco: transformar a vitrine publicada em canal de receita por afiliados.
 
 Frente paralela ao Go-to-Market, conduzida **exclusivamente** pelo agente `Designer_Suplementai`, focada em conversão (CRO) e percepção de valor. Não bloqueia a Etapa 4 e não altera o escopo de domínio (centavos, `/api/out/[offerId]`, LGPD).
 
-- Apresentação imersiva 3D/WebGL (`three`, `@react-three/fiber`, `@react-three/drei`) no destaque de produtos.
+- Apresentação 3D/WebGL na Home com scrollytelling em três etapas: fórmula e pureza, engenharia da dose e economia comparada. A escala da cena é ilustrativa; os valores exibidos vêm do catálogo.
+- O Canvas usa `dpr` limitado, renderização apenas quando a seção está próxima/visível, fallback estático e respeito a `prefers-reduced-motion`.
 - Animações e microinterações de UI (`framer-motion`) para hierarquia e feedback mobile-first.
 - Imagens reais dos produtos, substituindo os SVGs do MVP.
+- Assets adicionais oficiais do Figma (`logo-icon.png`, `avatar-nutricao.png`, `avatar-ofertas.png`, `avatar-treino.png`) aguardam exportação: o MCP do Figma não estava disponível no ambiente desta execução. Até lá, a interface usa os PNGs de mascote já versionados, sem apresentar substitutos como exports oficiais.
 
 Regras de implementação (alinhadas a `AGENTS.md` §3.1):
 
@@ -111,6 +115,16 @@ Regras de implementação (alinhadas a `AGENTS.md` §3.1):
 - Todo componente que use essas bibliotecas é Client Component (`"use client"`) carregado via `next/dynamic` (`{ ssr: false }`).
 - Obrigatório fallback leve, preservando performance mobile e o build SSR.
 - O custo por dose continua sendo o maior destaque visual do `ProductCard`.
+
+### 6.1 Central educativa de agentes em `/blog`
+
+O antigo placeholder de blog foi substituído por uma central com três agentes estruturados, sem dependência de API externa:
+
+- **Nutrição & Suplementação:** respostas educativas gerais sobre creatina, whey, pré-treino e ômega 3, com limites explícitos e orientação para procurar profissionais em questões individuais.
+- **Preço & Custo por Dose:** consulta o catálogo acessível pelo servidor, usa `calculateCostPerDose` e `formatBRL`, e recomenda fichas internas em `/produtos/[slug]`. Preços e disponibilidade são apresentados como dados do catálogo, sujeitos à data de coleta e ao uso de mock.
+- **Consultor de Treino:** grilling em quatro respostas (objetivo, experiência, frequência e equipamento) seguido por uma divisão geral com dias, exercícios, séries, repetições e descanso. O aviso de orientação educativa acompanha a interface e cada ficha gerada.
+- **API `POST /api/agents/chat`:** valida tamanho e formato das mensagens, limita o histórico enviado e responde com `Cache-Control: no-store`. O motor local funciona sem chaves. `OPENAI_API_KEY` e `GEMINI_API_KEY` são pontos de integração futuros; atualmente nenhuma chamada é feita a esses provedores.
+- **Pendência de segurança operacional:** antes de expor a rota publicamente em escala, avaliar rate limiting e monitoramento compatíveis com Vercel sem persistir IP em texto puro.
 
 ---
 
@@ -120,8 +134,9 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 
 ### 7.1 Orquestração multiagente de marketing e conteúdo (prioridade baixa nesta fase)
 
-- Agentes de conteúdo, curadoria e captação comercial.
-- Depende de catálogo real e de volume de conteúdo.
+- Integração futura dos agentes estruturados com um provedor de modelo (OpenAI ou Gemini), após escolha de política de privacidade, limites de custo, validação das respostas e controles de abuso.
+- Agentes de conteúdo, curadoria e captação comercial continuam pendentes.
+- Depende de catálogo confiável, política editorial e volume de conteúdo.
 
 ### 7.2 Blog com artigos e laudos
 
@@ -162,6 +177,9 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 | Crescimento de escopo (CMS, login, carrinho) | Atraso da receita | Trava de escopo em `AGENTS.md` e neste documento |
 | Peso e regressão de performance da camada visual (3D/animação) | Queda de conversão mobile | Bibliotecas visuais restritas ao `Designer_Suplementai`, com Client Components via `next/dynamic` e fallback leve |
 | Link de afiliado placeholder em produção | Receita perdida | Etapa 4 substitui os `affiliateUrl` antes da divulgação |
+| Respostas educativas interpretadas como prescrição médica ou de treino | Risco à saúde e à confiança | Avisos claros, orientação geral, sem diagnóstico e validação por profissional |
+| Abuso da rota pública dos agentes | Consumo indevido de recursos | Limites de payload/histórico já aplicados; avaliar rate limiting antes de divulgação ampla |
+| Assets do Figma indisponíveis no ambiente | Identidade visual inconsistente | Substituir os arquivos temporários pelos quatro exports oficiais quando o MCP/export estiver acessível |
 
 ---
 
@@ -172,3 +190,6 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 - Definir baseline de métricas antes de propor metas.
 - Validar requisitos de disclosure de afiliado por loja.
 - Substituir os links de afiliado placeholder pelos reais (Etapa 4).
+- Exportar pelo Figma AI Bridge os assets `logo-icon.png`, `avatar-nutricao.png`, `avatar-ofertas.png` e `avatar-treino.png` e atualizar seus usos e documentação.
+- Integrar e avaliar um provedor de IA antes de descrever os agentes como modelos generativos; hoje a rota usa respostas estruturadas locais.
+- Avaliar rate limiting e observabilidade da rota `/api/agents/chat` antes de tráfego público significativo.
