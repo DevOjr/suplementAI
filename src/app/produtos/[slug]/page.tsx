@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calculator, ExternalLink, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Star } from "lucide-react";
 
 import { ProductStickyCtaLoader } from "@/components/product-sticky-cta-loader";
 import { Badge } from "@/components/ui/badge";
@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Button>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border-2 border-black bg-brand-cream shadow-[4px_4px_0_0_#000]">
+        <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-50 to-white shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)]">
           <Image
             src={product.imageUrl}
             alt={`${product.name} — ${product.brand}`}
@@ -95,12 +95,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {category ? (
               <Link
                 href={`/produtos?categoria=${category.slug}`}
-                className="text-xs font-bold uppercase tracking-wide text-dose hover:underline"
+                className="text-xs font-bold uppercase tracking-wide text-[#2F64D6] hover:underline"
               >
                 {category.name}
               </Link>
             ) : null}
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
               {product.name}
             </h1>
             <p className="text-base font-semibold text-muted-foreground">
@@ -109,7 +109,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
 
           <div className="flex items-center gap-2 text-sm">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+            <Star className="h-4 w-4 fill-[#FFD90F] text-[#e0b900]" />
             <span className="font-semibold tabular-nums">
               {product.rating.toFixed(1)}
             </span>
@@ -122,34 +122,34 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.description}
           </p>
 
-          {/* Destaque principal: custo por dose acima do preço total do pote. */}
-          <div className="rounded-2xl border-2 border-black bg-brand-yellow px-5 py-4 shadow-[4px_4px_0_0_#000]">
-            <p className="text-xs font-bold uppercase tracking-wide text-black/70">
+          {/* Protagonista: custo por dose acima do preço total do pote. */}
+          <div className="rounded-2xl border border-[#FFD90F] bg-[#FFD90F]/25 px-5 py-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
               Custo por dose
             </p>
-            <p className="flex items-baseline gap-1 text-black">
+            <p className="flex items-baseline gap-1 text-slate-950">
               <span className="text-5xl font-extrabold leading-none tabular-nums">
                 {formatBRL(costPerDose)}
               </span>
-              <span className="text-base font-bold">/ dose</span>
+              <span className="text-base font-bold text-slate-700">
+                / dose
+              </span>
             </p>
-            <p className="mt-1 text-xs font-semibold text-black/70">
+            <p className="mt-1 text-xs font-semibold text-slate-600">
               {product.totalServings} doses por pote · dose de{" "}
               {product.servingSizeDesc}
             </p>
           </div>
 
           <div className="flex items-center justify-between text-sm">
-            <span className="text-foreground/70">
-              Menor preço encontrado
-            </span>
-            <span className="text-lg font-bold tabular-nums text-foreground/70">
+            <span className="text-slate-500">Menor preço encontrado</span>
+            <span className="text-lg font-bold tabular-nums text-slate-500">
               {formatBRL(bestPrice)}
             </span>
           </div>
 
           {bestOffer ? (
-            <Button asChild variant="dose" size="lg" className="w-full">
+            <Button asChild size="lg" className="group w-full">
               <a
                 href={`/api/out/${bestOffer.id}`}
                 target="_blank"
@@ -157,6 +157,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               >
                 <ExternalLink className="h-4 w-4" />
                 {storeCtaLabel(bestOffer.store)}
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
             </Button>
           ) : (
@@ -173,21 +174,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </div>
 
-      <Card className="rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#000]">
-        <CardContent className="space-y-3 p-6">
+      <Card>
+        <CardContent className="space-y-3 pt-6">
           <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-brand-royal" />
-            <h2 className="text-lg font-extrabold">Como calculamos</h2>
+            <Calculator className="h-5 w-5 text-[#2F64D6]" />
+            <h2 className="text-lg font-extrabold text-slate-950">
+              Como calculamos
+            </h2>
           </div>
           <p className="text-sm text-muted-foreground">
             Dividimos o preço do pote pela quantidade de doses informada pelo
             fabricante. É a única forma honesta de comparar produtos com
             tamanhos e porções diferentes.
           </p>
-          <div className="rounded-xl border-2 border-black bg-brand-cream px-4 py-3 font-mono text-sm">
+          <div className="rounded-xl bg-slate-50 px-4 py-3 font-mono text-sm text-slate-700">
             {formatBRL(bestPrice)} ÷ {product.totalServings} doses (
             {product.servingSizeDesc}) ={" "}
-            <span className="font-bold text-foreground">
+            <span className="font-bold text-slate-950">
               {formatBRL(costPerDose)} por dose
             </span>
           </div>
@@ -199,7 +202,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Card>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight">
+        <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
           Comparativo de ofertas
         </h2>
         <div className="space-y-3">
@@ -213,14 +216,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
             return (
               <Card
                 key={offer.id}
-                className={`rounded-2xl border-2 border-black shadow-[4px_4px_0_0_#000]${
-                  isBest ? " bg-brand-yellow/20" : ""
-                }`}
+                className={
+                  isBest
+                    ? "ring-1 ring-[#FFD90F]"
+                    : undefined
+                }
               >
-                <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-base font-bold">{offer.store}</p>
+                      <p className="text-base font-bold text-slate-950">
+                        {offer.store}
+                      </p>
                       {isBest ? (
                         <Badge variant="dose">Menor custo</Badge>
                       ) : null}
@@ -232,10 +239,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   </div>
 
                   <div className="flex items-center gap-4 sm:justify-end">
-                    <span className="text-lg font-bold tabular-nums">
+                    <span className="text-lg font-bold tabular-nums text-slate-950">
                       {formatBRL(offer.priceInCents)}
                     </span>
-                    <Button asChild variant={isBest ? "dose" : "outline"}>
+                    <Button asChild variant={isBest ? "default" : "outline"}>
                       <a
                         href={`/api/out/${offer.id}`}
                         target="_blank"

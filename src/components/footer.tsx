@@ -6,12 +6,12 @@ import { Separator } from "@/components/ui/separator";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-black bg-brand-cream">
-      <div className="container space-y-6 py-10">
+    <footer className="border-t border-slate-200/80 bg-white">
+      <div className="container space-y-6 py-12">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg border-2 border-black bg-brand-yellow shadow-[2px_2px_0_0_#000]">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
                 <Image
                   src="/images/brand/logo-badge.png"
                   alt="SuplementAI"
@@ -20,11 +20,14 @@ export function Footer() {
                   className="object-cover"
                 />
               </span>
-              <span className="text-sm font-extrabold tracking-tight">
-                Suplement<span className="text-brand-pink">AI</span>
+              <span className="text-sm font-extrabold tracking-tight text-slate-950">
+                Suplement
+                <span className="bg-gradient-to-r from-[#F14E95] to-[#2F64D6] bg-clip-text text-transparent">
+                  AI
+                </span>
               </span>
             </div>
-            <p className="max-w-sm text-sm text-foreground/70">
+            <p className="max-w-sm text-sm text-slate-600">
               Comparador de suplementos por custo por dose. Curadoria técnica
               para você pagar menos por cada dose, e não pelo pote.
             </p>
@@ -33,29 +36,29 @@ export function Footer() {
           <nav className="flex flex-col gap-2 text-sm">
             <Link
               href="/produtos"
-              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
+              className="font-semibold text-slate-600 transition-colors hover:text-slate-950"
             >
               Catálogo
             </Link>
             <Link
               href="/blog"
-              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
+              className="font-semibold text-slate-600 transition-colors hover:text-slate-950"
             >
               Blog
             </Link>
             <Link
               href="/produtos?ordenar=cost-per-dose"
-              className="font-bold text-foreground/70 transition-colors hover:text-foreground"
+              className="font-semibold text-slate-600 transition-colors hover:text-slate-950"
             >
               Menor custo por dose
             </Link>
           </nav>
         </div>
 
-        <Separator className="bg-black" />
+        <Separator />
 
-        <div className="rounded-2xl border-2 border-black bg-brand-yellow p-4 text-xs leading-relaxed text-black shadow-[3px_3px_0_0_#000]">
-          <p className="font-extrabold uppercase tracking-wide">
+        <div className="rounded-2xl border border-[#FFD90F]/60 bg-[#FFD90F]/15 p-4 text-xs leading-relaxed text-slate-800">
+          <p className="font-extrabold uppercase tracking-wide text-slate-950">
             Aviso de afiliado
           </p>
           <p className="mt-1 font-medium">
@@ -67,8 +70,8 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex items-start gap-2 text-xs text-foreground/70">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="flex items-start gap-2 text-xs text-slate-500">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2F64D6]" />
           <p>
             Privacidade e LGPD: não coletamos dados pessoais identificáveis. Os
             cliques de saída são medidos de forma anônima e nenhum endereço IP é
@@ -77,7 +80,7 @@ export function Footer() {
           </p>
         </div>
 
-        <p className="text-xs text-foreground/60">
+        <p className="text-xs text-slate-400">
           © {new Date().getFullYear()} SuplementAI. Projeto de vitrine de
           afiliados. Não vendemos, não processamos pagamentos e não prestamos
           orientação nutricional ou médica.

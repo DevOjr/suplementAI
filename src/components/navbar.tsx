@@ -9,10 +9,10 @@ const navLinks = [
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-black bg-brand-cream/95 backdrop-blur supports-[backdrop-filter]:bg-brand-cream/85">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-xl border-2 border-black bg-brand-yellow shadow-[2px_2px_0_0_#000]">
+        <Link href="/" className="flex items-center gap-2.5">
+          <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200 shadow-[0_6px_16px_-8px_rgba(15,23,42,0.25)]">
             <Image
               src="/images/brand/logo-badge.png"
               alt="SuplementAI"
@@ -22,8 +22,11 @@ export function Navbar() {
               priority
             />
           </span>
-          <span className="text-base font-extrabold tracking-tight">
-            Suplement<span className="text-brand-pink">AI</span>
+          <span className="text-base font-extrabold tracking-tight text-slate-950">
+            Suplement
+            <span className="bg-gradient-to-r from-[#F14E95] to-[#2F64D6] bg-clip-text text-transparent">
+              AI
+            </span>
           </span>
         </Link>
 
@@ -32,7 +35,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-3 py-2 text-sm font-bold text-foreground/80 transition-colors hover:bg-brand-sky/60 hover:text-foreground"
+              className="rounded-full px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
             >
               {link.label}
             </Link>

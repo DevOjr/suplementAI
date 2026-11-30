@@ -26,7 +26,7 @@ export default function BlogPage() {
 
       <Card>
         <CardContent className="flex flex-col items-center gap-4 p-10 text-center">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-dose-soft text-dose">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#FFD90F] bg-[#FFD90F]/25 text-slate-950 shadow-sm">
             <BookOpen className="h-6 w-6" />
           </span>
           <p className="text-lg font-bold">
