@@ -14,14 +14,20 @@ export function Footer() {
               <Image
                 src="/images/brand/logo-badge.png"
                 alt="SuplementAI"
-                width={40}
-                height={40}
-                sizes="40px"
-                className="h-10 w-10 shrink-0 object-contain"
+                width={52}
+                height={52}
+                sizes="(max-width: 640px) 44px, 52px"
+                className="h-11 w-11 shrink-0 rounded-2xl object-contain sm:h-[52px] sm:w-[52px]"
               />
-              <span className="text-lg font-extrabold tracking-tight text-slate-950">
+              <span className="text-2xl font-black tracking-tight text-slate-950 sm:text-[26px]">
                 Suplement
-                <span className="text-[#2F64D6]">AI</span>
+                <span className="relative text-[#2F64D6]">
+                  AI
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1.5 top-0.5 h-1.5 w-1.5 rounded-full bg-[#F14E95]"
+                  />
+                </span>
               </span>
             </div>
             <p className="max-w-sm text-sm text-slate-600">
