@@ -4,35 +4,37 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    /* Fundo Creme Base (#FFFDF5) — alto contraste com tinta preta. */
+    --background: 48 98% 98%;
+    --foreground: 0 0% 4%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 0 0% 4%;
 
     --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 94%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 48 100% 88%;
+    --secondary-foreground: 0 0% 4%;
 
-    --muted: 210 40% 94%;
-    --muted-foreground: 215 16% 42%;
+    --muted: 48 45% 92%;
+    --muted-foreground: 0 0% 30%;
 
-    --accent: 210 40% 94%;
-    --accent-foreground: 222 47% 11%;
+    --accent: 199 98% 86%;
+    --accent-foreground: 0 0% 4%;
 
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 88%;
-    --input: 214 32% 88%;
-    --ring: 222 47% 11%;
+    /* Bordas pretas marcantes (neobrutalismo). */
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 221 67% 51%;
 
-    /* Destaque do custo por dose — núcleo visual do produto. */
-    --dose: 161 94% 27%;
+    /* Custo por dose: Amarelo Simpsons com tinta preta. */
+    --dose: 0 0% 4%;
     --dose-foreground: 0 0% 100%;
-    --dose-soft: 152 76% 95%;
+    --dose-soft: 50 100% 53%;
 
     --radius: 0.75rem;
   }
@@ -45,5 +47,80 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Paleta Simpsons Pop Neobrutalista */
+  .bg-brand-yellow {
+    background-color: #ffd90f; /* Amarelo Simpsons */
+  }
+
+  .bg-brand-royal {
+    background-color: #2f64d6; /* Azul Royal */
+  }
+
+  .bg-brand-sky {
+    background-color: #70d1fe; /* Azul Céu Pop */
+  }
+
+  .bg-brand-pink {
+    background-color: #f14e95; /* Rosa Donut */
+  }
+
+  .bg-brand-cream {
+    background-color: #fffdf5; /* Fundo Creme Base */
+  }
+
+  .text-brand-pink {
+    color: #f14e95;
+  }
+
+  .text-brand-royal {
+    color: #2f64d6;
+  }
+
+  /* Bordas e sombras duras do neobrutalismo. */
+  .pop-border {
+    border: 2px solid #000;
+  }
+
+  .pop-shadow {
+    box-shadow: 4px 4px 0 0 #000;
+  }
+
+  .pop-shadow-sm {
+    box-shadow: 2px 2px 0 0 #000;
+  }
+
+  .pop-shadow-up {
+    box-shadow: 0 -4px 0 0 #000;
+  }
+
+  /* Feedback tátil "quadrinho" para elementos clicáveis. */
+  .pop-press {
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .pop-press:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 #000;
+  }
+
+  .pop-press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #000;
+  }
+}
+
+/* Respeita quem prefere menos movimento no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .pop-press,
+  .pop-press:hover,
+  .pop-press:active {
+    transform: none;
+    transition: none;
   }
 }
