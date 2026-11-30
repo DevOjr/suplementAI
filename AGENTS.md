@@ -58,7 +58,7 @@ Todo CTA que leva à loja parceira:
 </a>
 ```
 
-A rota `/api/out/[offerId]` responde com `302` para a URL da loja e sempre envia `Cache-Control: no-store`. Oferta inexistente retorna `404` — nunca redireciona.
+A rota `/api/out/[offerId]` responde com `302` para a URL da loja e sempre envia `Cache-Control: no-store`. Oferta inexistente **não** retorna erro: responde `302` para `/produtos`, preservando a retenção mobile-first no funil. O `404` é reservado apenas a falhas de roteamento da própria aplicação.
 
 Disclosure de afiliado é obrigatório no rodapé e visível próximo aos CTAs.
 
