@@ -47,8 +47,8 @@ Métricas de sucesso do MVP (sem baseline ainda):
 - 3D / WebGL / Three.js.
 - CMS e MDX.
 - Biblioteca pesada de gráficos.
-- Banco de dados real (o MVP roda com mock tipado).
-- Tracking persistido de cliques.
+- Banco de dados real (relaxado na Fase 2 — ver §3.1).
+- Tracking persistido de cliques (relaxado na Fase 2 — ver §3.2).
 - Integração automática com APIs de lojas.
 - Conteúdo editorial real no blog.
 
@@ -103,6 +103,14 @@ Ordenado por prioridade sugerida. A ordem é ajustável conforme oportunidade.
 
 - Blog com guias e análises baseadas em laudos.
 - Páginas de categoria indexáveis.
+
+### 3.7 Segurança e publicação em produção — DONE
+
+- RLS habilitado nas 4 tabelas do schema `public` (`Category`, `Product`, `Offer`, `ClickEvent`), sem policies públicas: acesso direto por `anon`/`authenticated` bloqueado, mantendo o acesso via Prisma (role `postgres`).
+- Projeto Vercel `suplementai` vinculado ao repositório `DevOjr/suplementAI` (branch `main`), com deploy automático a cada push.
+- Variáveis de produção e preview configuradas: `DATABASE_URL`, `DIRECT_URL`, `IP_HASH_SALT`, `NEXT_PUBLIC_SITE_URL`.
+- Produção pública (SSO Protection restrita a preview): `https://suplementai-devojr.vercel.app`.
+- Escopo de commit: `docs`.
 
 ---
 
