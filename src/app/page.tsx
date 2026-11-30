@@ -3,27 +3,53 @@ import { ArrowRight, ShieldCheck, TrendingDown } from "lucide-react";
 
 import { CurationCriteria } from "@/components/curation-criteria";
 import { ProductCard } from "@/components/product-card";
-import { HeroSupplementSceneLoader } from "@/components/three/hero-supplement-scene-loader";
+import { ScrollSupplementStageLoader } from "@/components/three/scroll-supplement-stage-loader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   fetchCategories,
-  fetchFeaturedProducts,
+  fetchProducts,
   getProductCostPerDose,
 } from "@/lib/catalog";
+import { formatBRL } from "@/lib/pricing";
 
 // Revalida o catálogo a cada minuto: os preços vêm do banco e mudam.
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [categories, featured] = await Promise.all([
+  const [categories, products] = await Promise.all([
     fetchCategories(),
-    fetchFeaturedProducts(),
+    fetchProducts(),
   ]);
+  const featured = products.filter((product) => Boolean(product.badge));
   const ordered = [...featured].sort(
     (a, b) => getProductCostPerDose(a) - getProductCostPerDose(b),
   );
+  const comparable = products
+    .filter((product) => product.offers.length > 0)
+    .sort((a, b) => getProductCostPerDose(a) - getProductCostPerDose(b));
+  const comparisonProducts =
+    comparable.length > 1
+      ? [comparable[0], comparable[comparable.length - 1]]
+      : [comparable[0], comparable[0]];
+  const highestCostPerDose = comparable.length
+    ? getProductCostPerDose(comparable[comparable.length - 1])
+    : 0;
+  const comparison = comparisonProducts.map((product, index) => ({
+    name: product?.name ?? `Produto ${index + 1}`,
+    costPerDose: product
+      ? formatBRL(getProductCostPerDose(product))
+      : "—",
+    scale: product
+      ? highestCostPerDose > 0
+        ? 0.72 + (getProductCostPerDose(product) / highestCostPerDose) * 0.4
+        : 0.88
+      : 0.88,
+  })) as [
+    { name: string; costPerDose: string; scale: number },
+    { name: string; costPerDose: string; scale: number },
+  ];
 
   return (
     <>
@@ -90,13 +116,33 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="relative h-[20rem] overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] sm:h-[26rem]">
-              <HeroSupplementSceneLoader />
-            </div>
-            <p className="mt-3 text-center text-xs font-semibold text-slate-400">
-              Arraste para girar o pote
+          <div className="relative mx-auto w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)] sm:p-7">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#2F64D6]">
+              Comparação transparente
             </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Compare o custo por dose com dados do catálogo, sem se guiar
+              apenas pelo tamanho ou preço do pote.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              {comparison.map((product, index) => (
+                <div
+                  key={`${product.name}-${index}`}
+                  className="min-w-0 rounded-2xl bg-slate-50 p-3"
+                >
+                  <p className="truncate text-xs font-semibold text-slate-600">
+                    {product.name}
+                  </p>
+                  <p className="mt-1 truncate text-sm font-extrabold tabular-nums text-slate-950">
+                    {product.costPerDose}
+                    <span className="text-xs font-semibold text-slate-500">
+                      {" "}
+                      / dose
+                    </span>
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -126,6 +172,8 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <ScrollSupplementStageLoader comparison={comparison} />
 
       {/* Critérios de curadoria — mascotes oficiais integrados com tom adulto. */}
       <CurationCriteria />
