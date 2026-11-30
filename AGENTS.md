@@ -91,3 +91,4 @@ Disclosure de afiliado é obrigatório no rodapé e visível próximo aos CTAs.
 
 - `.agents/skills/commit-conventions/SKILL.md` — formato, emojis e escopos de commit.
 - `.agents/skills/project-orchestrator-suplementai/SKILL.md` — papel de orquestração de produto e engenharia do SuplementAI.
+- `.agents/skills/designer-cro-suplementai/SKILL.md` — diretrizes de UI/UX, CRO, motion e 3D performático para o Designer_Suplementai.

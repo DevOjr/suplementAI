@@ -65,7 +65,7 @@ npm run lint     # apenas lint
 ## Estrutura de pastas
 
 ```
-.agents/skills/          Skills do agente (commit-conventions, project-orchestrator-suplementai)
+.agents/skills/          Skills do agente (commit-conventions, project-orchestrator-suplementai, designer-cro-suplementai)
 docs/                    Documentação viva (PROJECT_PLAN, ARCHITECTURE, OPERATIONS)
 prisma/                  Schema Prisma e seed idempotente do catálogo
 public/images/products/  SVGs locais dos produtos
