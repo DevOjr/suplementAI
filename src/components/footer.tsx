@@ -11,20 +11,17 @@ export function Footer() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-xl bg-white ring-1 ring-slate-200">
-                <Image
-                  src="/images/brand/logo-badge.png"
-                  alt="SuplementAI"
-                  fill
-                  sizes="32px"
-                  className="object-cover"
-                />
-              </span>
-              <span className="text-sm font-extrabold tracking-tight text-slate-950">
+              <Image
+                src="/images/brand/logo-badge.png"
+                alt="SuplementAI"
+                width={40}
+                height={40}
+                sizes="40px"
+                className="h-10 w-10 shrink-0 object-contain"
+              />
+              <span className="text-lg font-extrabold tracking-tight text-slate-950">
                 Suplement
-                <span className="bg-gradient-to-r from-[#F14E95] to-[#2F64D6] bg-clip-text text-transparent">
-                  AI
-                </span>
+                <span className="text-[#2F64D6]">AI</span>
               </span>
             </div>
             <p className="max-w-sm text-sm text-slate-600">
