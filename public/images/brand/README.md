@@ -7,14 +7,14 @@ Pasta oficial dos assets visuais do SuplementAI. Regras completas em
 
 | Arquivo | Papel | Formato | Dimensões recomendadas | Estado/uso |
 |---|---|---|---|---|
-| `logo-icon.png` | Novo emblema legível sem texto miúdo | PNG transparente | 512×512 (`1:1`) | Pendente de exportação pelo Figma AI Bridge; depois usar na Navbar e Footer |
-| `logo-badge.png` | Emblema anterior com wordmark incorporado | PNG | 2048×2048 (`1:1`) | Fallback temporário na Navbar e Footer enquanto `logo-icon.png` não for exportado |
-| `avatar-nutricao.png` | Retrato oficial do agente de nutrição | PNG com fundo branco | 1024×1024 (`1:1`) | Pendente de exportação; fallback atual: `mascote-cientista.png` |
-| `avatar-ofertas.png` | Retrato oficial do agente de ofertas | PNG com fundo branco | 1024×1024 (`1:1`) | Pendente de exportação; fallback atual: `mascote-ofertas.png` |
-| `avatar-treino.png` | Retrato oficial do agente de treino | PNG com fundo branco | 1024×1024 (`1:1`) | Pendente de exportação; fallback atual: `mascote-coach.png` |
-| `mascote-cientista.png` | Apoio ao critério **Cálculo Real por Dose** | PNG | 2048×2048 (`1:1`) | Card de critério e fallback do agente de nutrição |
-| `mascote-ofertas.png` | Apoio ao critério **Monitoramento de Menor Preço** | PNG | 2048×2048 (`1:1`) | Card de critério e fallback do agente de ofertas |
-| `mascote-coach.png` | Apoio ao critério **Pureza e Concentração** e fallback do agente de treino | PNG | 2048×2048 (`1:1`) | Card de critério e uso provisório no hub; trocar o avatar por `avatar-treino.png` |
+| `logo-icon.png` | Emblema oficial sem texto miúdo | PNG | 2048×2048 (`1:1`) | Em uso na Navbar e no Footer |
+| `logo-badge.png` | Emblema anterior com wordmark incorporado | PNG | 2048×2048 (`1:1`) | Legado; preservado apenas como referência |
+| `avatar-nutricao.png` | Retrato oficial do agente de nutrição | PNG com fundo branco | 2048×2048 (`1:1`) | Em uso no hub `/blog` (agente de nutrição) |
+| `avatar-ofertas.png` | Retrato oficial do agente de ofertas | PNG com fundo branco | 2048×2048 (`1:1`) | Em uso no hub `/blog` (agente de ofertas) |
+| `avatar-treino.png` | Retrato oficial do agente de treino | PNG com fundo branco | 2048×2048 (`1:1`) | Em uso no hub `/blog` (agente de treino) |
+| `mascote-cientista.png` | Apoio ao critério **Cálculo Real por Dose** | PNG | 2048×2048 (`1:1`) | Card de critério na Home |
+| `mascote-ofertas.png` | Apoio ao critério **Monitoramento de Menor Preço** | PNG | 2048×2048 (`1:1`) | Card de critério na Home |
+| `mascote-coach.png` | Apoio ao critério **Pureza e Concentração** | PNG | 2048×2048 (`1:1`) | Card de critério na Home |
 
 > Todos os assets são quadrados (`1:1`). Manter a proporção evita distorção com
 > `object-contain`.

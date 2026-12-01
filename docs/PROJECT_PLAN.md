@@ -107,7 +107,7 @@ Frente paralela ao Go-to-Market, conduzida **exclusivamente** pelo agente `Desig
 - O Canvas usa `dpr` limitado, renderização apenas quando a seção está próxima/visível, fallback estático e respeito a `prefers-reduced-motion`.
 - Animações e microinterações de UI (`framer-motion`) para hierarquia e feedback mobile-first.
 - Imagens reais dos produtos, substituindo os SVGs do MVP.
-- Assets adicionais oficiais do Figma (`logo-icon.png`, `avatar-nutricao.png`, `avatar-ofertas.png`, `avatar-treino.png`) aguardam exportação: o MCP do Figma não estava disponível no ambiente desta execução. Até lá, a interface usa os PNGs de mascote já versionados, sem apresentar substitutos como exports oficiais.
+- Assets oficiais do Figma (`logo-icon.png`, `avatar-nutricao.png`, `avatar-ofertas.png`, `avatar-treino.png`) exportados via Figma AI Bridge (página `01. Brand & Mascotes`) e aplicados na Navbar, no Footer e no hub `/blog`.
 
 Regras de implementação (alinhadas a `AGENTS.md` §3.1):
 
@@ -179,7 +179,7 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 | Link de afiliado placeholder em produção | Receita perdida | Etapa 4 substitui os `affiliateUrl` antes da divulgação |
 | Respostas educativas interpretadas como prescrição médica ou de treino | Risco à saúde e à confiança | Avisos claros, orientação geral, sem diagnóstico e validação por profissional |
 | Abuso da rota pública dos agentes | Consumo indevido de recursos | Limites de payload/histórico já aplicados; avaliar rate limiting antes de divulgação ampla |
-| Assets do Figma indisponíveis no ambiente | Identidade visual inconsistente | Substituir os arquivos temporários pelos quatro exports oficiais quando o MCP/export estiver acessível |
+| Assets de marca desatualizados na interface | Identidade visual inconsistente | Emblema e avatares oficiais já aplicados; manter a checklist de assets sincronizada com o Figma |
 
 ---
 
@@ -190,6 +190,6 @@ Itens aprovados fora do escopo do MVP, organizados por tema. Nenhum entra em pro
 - Definir baseline de métricas antes de propor metas.
 - Validar requisitos de disclosure de afiliado por loja.
 - Substituir os links de afiliado placeholder pelos reais (Etapa 4).
-- Exportar pelo Figma AI Bridge os assets `logo-icon.png`, `avatar-nutricao.png`, `avatar-ofertas.png` e `avatar-treino.png` e atualizar seus usos e documentação.
+- Manter a paridade entre os assets do Figma e os arquivos em `public/images/brand/` sempre que a página `01. Brand & Mascotes` for atualizada.
 - Integrar e avaliar um provedor de IA antes de descrever os agentes como modelos generativos; hoje a rota usa respostas estruturadas locais.
 - Avaliar rate limiting e observabilidade da rota `/api/agents/chat` antes de tráfego público significativo.
