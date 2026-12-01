@@ -12,7 +12,7 @@ export function Footer() {
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
               <Image
-                src="/images/brand/logo-badge.png"
+                src="/images/brand/logo-icon.png"
                 alt="SuplementAI"
                 width={52}
                 height={52}
