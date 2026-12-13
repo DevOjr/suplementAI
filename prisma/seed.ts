@@ -13,13 +13,11 @@
 
 import { PrismaClient } from "@prisma/client";
 
-import { categories, products } from "../src/data/mock-products";
+import { categories } from "../src/data/mock-products";
 import { realProducts } from "../src/data/real-products";
 
-const catalogProducts = [
-  ...products.filter((product) => product.categorySlug !== "pre-treino"),
-  ...realProducts,
-];
+// Só produto real aprovado entra no banco/vitrine. Mock fica fora.
+const catalogProducts = realProducts;
 
 const prisma = new PrismaClient();
 
@@ -86,19 +84,11 @@ async function seedProducts(): Promise<void> {
     }
   }
 
-  // Desativa pré-treinos de demonstração que saíram do cadastro real.
-  const preWorkout = await prisma.category.findUnique({
-    where: { slug: "pre-treino" },
+  // Desativa qualquer produto de demonstração fora do cadastro real.
+  await prisma.product.updateMany({
+    where: { slug: { notIn: realProducts.map((product) => product.slug) } },
+    data: { isActive: false },
   });
-  if (preWorkout) {
-    await prisma.product.updateMany({
-      where: {
-        categoryId: preWorkout.id,
-        slug: { notIn: realProducts.map((product) => product.slug) },
-      },
-      data: { isActive: false },
-    });
-  }
 }
 
 async function main(): Promise<void> {

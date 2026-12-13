@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Star } from "lucide-react";
 
 import { ProductStickyCtaLoader } from "@/components/product-sticky-cta-loader";
+import { ProductGallery } from "@/components/product-gallery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -74,21 +74,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </Button>
 
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-50 to-white shadow-[0_10px_30px_-10px_rgba(15,23,42,0.08)]">
-          <Image
-            src={product.imageUrl}
-            alt={`${product.name} — ${product.brand}`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-contain p-10"
-            priority
-          />
-          {product.badge ? (
-            <Badge variant="warning" className="absolute left-4 top-4">
-              {product.badge}
-            </Badge>
-          ) : null}
-        </div>
+        <ProductGallery
+          media={
+            product.media ??
+            (product.images ?? [product.imageUrl]).map((src) => ({
+              type: "image" as const,
+              src,
+            }))
+          }
+          alt={`${product.name} — ${product.brand}`}
+          badge={product.badge}
+        />
 
         <div className="space-y-5">
           <div className="space-y-2">

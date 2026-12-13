@@ -8,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  fetchCategories,
   fetchProducts,
   getProductCostPerDose,
 } from "@/lib/catalog";
@@ -18,10 +17,7 @@ import { formatBRL } from "@/lib/pricing";
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [categories, products] = await Promise.all([
-    fetchCategories(),
-    fetchProducts(),
-  ]);
+  const products = await fetchProducts();
   const featured = products.filter((product) => Boolean(product.badge));
   const ordered = [...featured].sort(
     (a, b) => getProductCostPerDose(a) - getProductCostPerDose(b),
@@ -111,8 +107,7 @@ export default async function HomePage() {
 
             <p className="flex items-center gap-2 text-xs font-semibold text-slate-500">
               <ShieldCheck className="h-4 w-4 text-[#2F64D6]" />
-              {categories.length} categorias · Shopee, Mercado Livre e Amazon ·
-              sem cadastro
+              {products.length} produtos reais · Mercado Livre · sem cadastro
             </p>
           </div>
 
@@ -154,8 +149,7 @@ export default async function HomePage() {
               Produtos em destaque
             </h2>
             <p className="text-sm text-slate-600">
-              Seleção curada de {categories.length} categorias, ordenada por
-              custo por dose.
+              Produtos reais aprovados, ordenados por custo por dose.
             </p>
           </div>
           <Button asChild variant="ghost" size="sm" className="group">

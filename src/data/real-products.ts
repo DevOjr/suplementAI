@@ -31,6 +31,8 @@ export const realProducts: Product[] = [
       "Pré-treino em pó sabor frutas amarelas. Pote de 300g, dose de 5g e 130mg de cafeína por dose.",
     imageUrl:
       "https://cdn.awsli.com.br/400x400/2931/2931095/produto/398809606/bope-300g-frutas-amarelas-geji48662t.jpg",
+    images: ["https://cdn.awsli.com.br/400x400/2931/2931095/produto/398809606/bope-300g-frutas-amarelas-geji48662t.jpg"],
+    media: [{ type: "image", src: "https://cdn.awsli.com.br/400x400/2931/2931095/produto/398809606/bope-300g-frutas-amarelas-geji48662t.jpg" }],
     totalServings: 60,
     servingSizeDesc: "5g",
     badge: "Menor custo por dose",
@@ -58,6 +60,8 @@ export const realProducts: Product[] = [
       "Pré-treino em pó sabor limão. Pote de 300g, dose de 5g e 140mg de cafeína por dose.",
     imageUrl:
       "https://product-data.raiadrogasil.io/images/5442147.webp",
+    images: ["https://product-data.raiadrogasil.io/images/5442147.webp"],
+    media: [{ type: "image", src: "https://product-data.raiadrogasil.io/images/5442147.webp" }],
     totalServings: 60,
     servingSizeDesc: "5g",
     rating: 4.8,
@@ -84,6 +88,8 @@ export const realProducts: Product[] = [
       "Pré-treino em pó sabor limão. Pote de 300g, dose de 5g e 200mg de cafeína por dose. Preço coletado no Pix.",
     imageUrl:
       "https://images.tcdn.com.br/img/img_prod/1382724/dk_evora_limao_300g_8223_1_893151084a61dfdb199c7371ea555149.jpg",
+    images: ["https://images.tcdn.com.br/img/img_prod/1382724/dk_evora_limao_300g_8223_1_893151084a61dfdb199c7371ea555149.jpg"],
+    media: [{ type: "image", src: "https://images.tcdn.com.br/img/img_prod/1382724/dk_evora_limao_300g_8223_1_893151084a61dfdb199c7371ea555149.jpg" }],
     totalServings: 60,
     servingSizeDesc: "5g",
     rating: 4.9,
@@ -110,6 +116,8 @@ export const realProducts: Product[] = [
       "Pré-treino em pó sabor citrus. Pote de 300g, dose de 8,4g e 150mg de cafeína por dose.",
     imageUrl:
       "https://m.media-amazon.com/images/I/51fbGg8bO6L._AC_SL1080_.jpg",
+    images: ["https://m.media-amazon.com/images/I/51fbGg8bO6L._AC_SL1080_.jpg"],
+    media: [{ type: "image", src: "https://m.media-amazon.com/images/I/51fbGg8bO6L._AC_SL1080_.jpg" }],
     totalServings: 36,
     servingSizeDesc: "8,4g",
     rating: 4.8,
@@ -136,6 +144,8 @@ export const realProducts: Product[] = [
       "Pré-treino concentrado em pó sabor melancia. Pote de 300g e dose de 10g.",
     imageUrl:
       "https://cdn.dooca.store/66629/products/jzn6z3iran3cmcno6yb0fsn4fvwnysphdc3k_620x620+fill_ffffff.jpg?v=1682428927&webp=0",
+    images: ["https://cdn.dooca.store/66629/products/jzn6z3iran3cmcno6yb0fsn4fvwnysphdc3k_620x620+fill_ffffff.jpg?v=1682428927&webp=0"],
+    media: [{ type: "image", src: "https://cdn.dooca.store/66629/products/jzn6z3iran3cmcno6yb0fsn4fvwnysphdc3k_620x620+fill_ffffff.jpg?v=1682428927&webp=0" }],
     totalServings: 30,
     servingSizeDesc: "10g",
     rating: 4.8,

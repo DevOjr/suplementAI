@@ -39,6 +39,10 @@ export interface Product {
   categorySlug: string;
   description: string;
   imageUrl: string;
+  /** Galeria completa coletada do anúncio; a primeira é a capa (imageUrl). */
+  images?: string[];
+  /** Mídia do vendedor na ordem da galeria, vídeos primeiro. */
+  media?: ProductMedia[];
   /** Quantidade de doses contidas no pote. */
   totalServings: number;
   /** Descrição da dose usada no cálculo (ex.: "3g", "3 cápsulas"). */
@@ -49,6 +53,14 @@ export interface Product {
   reviewCount: number;
   /** Ofertas do produto, ordenadas do menor para o maior preço. */
   offers: Offer[];
+}
+
+/** Item da galeria do produto: foto ou vídeo do vendedor. */
+export interface ProductMedia {
+  type: "image" | "video";
+  src: string;
+  /** Capa do vídeo, quando coletada. */
+  poster?: string;
 }
 
 /** Critérios de ordenação do catálogo. */

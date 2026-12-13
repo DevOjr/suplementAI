@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-import { findOfferById } from "@/data/mock-products";
 import { findRealOfferById } from "@/data/real-products";
 import { getClientIp, hashIp, isLikelyBot } from "@/lib/analytics";
 import { prisma } from "@/lib/prisma";
@@ -35,17 +34,13 @@ export async function GET(
       trackedOfferId = offer.id;
     }
   } catch (error) {
-    // Banco indisponível: mantém as saídas funcionando com o catálogo de
-    // referência, sem persistir o clique (não há oferta persistida).
+    // Banco indisponível: a saída real continua pelo cadastro versionado,
+    // sem persistir o clique (não há oferta persistida).
     console.error(
       "[api/out] Falha ao buscar oferta no banco; usando fallback.",
       error,
     );
 
-    const fallback = findOfferById(offerId);
-    if (fallback) {
-      destination = fallback.url;
-    }
   }
 
   if (!destination) {
