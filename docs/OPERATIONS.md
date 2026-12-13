@@ -2,7 +2,7 @@
 
 Playbook operacional. Reúne os procedimentos do dia a dia: manter o catálogo atualizado, medir cliques e publicar mudanças de domínio. Complementa `docs/ARCHITECTURE.md` (visão técnica) e `docs/PROJECT_PLAN.md` (escopo).
 
-Última atualização: 2026-11-30
+Última atualização: 2026-12-13
 
 ---
 
@@ -26,7 +26,11 @@ Regras:
 - `affiliateUrl` deve conter o link rastreável real do programa de afiliados.
 - Os `id` das ofertas seguem o padrão estável `{slug-do-produto}-{loja}` (ex.: `creatina-dark-lab-300g-shopee`) e são usados pelos CTAs. Não altere um `id` sem atualizar os links correspondentes.
 
-### 1.2 Via Prisma Studio (ajustes pontuais)
+### 1.2 Pré-treinos reais (desde 2026-12-13)
+
+Os 5 pré-treinos com preço coletado e link real de afiliado do Mercado Livre ficam versionados em `src/data/real-products.ts`. O catálogo já serve esses produtos no lugar dos pré-treinos de demonstração. Rodar `npx prisma db seed` persiste produtos e ofertas no banco e liga o registro de cliques (`ClickEvent`) dessas ofertas; sem o seed, a saída `/api/out/[offerId]` funciona, mas o clique não é registrado. Preço e avaliação são da coleta de 2026-12-13 e devem ser reconferidos na seleção diária.
+
+### 1.3 Via Prisma Studio (ajustes pontuais)
 
 ```bash
 npx prisma studio   # abre a UI em http://localhost:5555

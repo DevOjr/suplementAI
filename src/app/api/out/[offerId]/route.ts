@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { findOfferById } from "@/data/mock-products";
+import { findRealOfferById } from "@/data/real-products";
 import { getClientIp, hashIp, isLikelyBot } from "@/lib/analytics";
 import { prisma } from "@/lib/prisma";
 
@@ -44,6 +45,15 @@ export async function GET(
     const fallback = findOfferById(offerId);
     if (fallback) {
       destination = fallback.url;
+    }
+  }
+
+  if (!destination) {
+    // Oferta real ainda não persistida no banco (seed pendente): a saída
+    // funciona pelo cadastro versionado, sem ClickEvent até o seed rodar.
+    const real = findRealOfferById(offerId);
+    if (real) {
+      destination = real.url;
     }
   }
 

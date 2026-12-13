@@ -19,6 +19,10 @@ import {
   getProductBySlug as getMockProductBySlug,
   products as mockProducts,
 } from "@/data/mock-products";
+import {
+  getRealProductBySlug,
+  realProducts,
+} from "@/data/real-products";
 import type {
   Category,
   Offer,
@@ -156,6 +160,18 @@ function toDomainProduct(product: DbProduct): Product {
   };
 }
 
+/**
+ * Substitui a categoria pré-treino pelos produtos reais coletados
+ * (src/data/real-products.ts), com links de afiliado verdadeiros. As demais
+ * categorias continuam vindo do banco/mock até a coleta real delas.
+ */
+function withRealPreWorkout(products: Product[]): Product[] {
+  return [
+    ...products.filter((product) => product.categorySlug !== "pre-treino"),
+    ...realProducts,
+  ];
+}
+
 /** Categorias do catálogo. Cai no mock se o banco estiver vazio/inacessível. */
 export async function fetchCategories(): Promise<Category[]> {
   try {
@@ -190,13 +206,13 @@ export async function fetchProducts(): Promise<Product[]> {
     });
 
     if (rows.length === 0) {
-      return mockProducts;
+      return withRealPreWorkout(mockProducts);
     }
 
-    return rows.map(toDomainProduct);
+    return withRealPreWorkout(rows.map(toDomainProduct));
   } catch (error) {
     console.error("[catalog] Falha ao ler produtos do banco; usando mock.", error);
-    return mockProducts;
+    return withRealPreWorkout(mockProducts);
   }
 }
 
@@ -210,6 +226,11 @@ export async function fetchFeaturedProducts(): Promise<Product[]> {
 export async function fetchProductBySlug(
   slug: string,
 ): Promise<Product | undefined> {
+  const real = getRealProductBySlug(slug);
+  if (real) {
+    return real;
+  }
+
   try {
     const row = await prisma.product.findFirst({
       where: { slug, isActive: true },

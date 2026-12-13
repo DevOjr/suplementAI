@@ -1,8 +1,10 @@
 /**
  * Seed idempotente do catálogo SuplementAI.
  *
- * Popula as 4 categorias e os 5 produtos iniciais (com suas ofertas) a partir
- * do catálogo de referência em src/data/mock-products.ts. Pode ser executado
+ * Popula as 4 categorias e os produtos (com suas ofertas) a partir do
+ * catálogo de referência em src/data/mock-products.ts, substituindo a
+ * categoria pré-treino pelos produtos reais de src/data/real-products.ts
+ * (preços coletados e links de afiliado verdadeiros). Pode ser executado
  * quantas vezes for necessário: cada registro é criado/atualizado por uma
  * chave estável (slug para categoria/produto, id para oferta), sem duplicar.
  *
@@ -12,6 +14,12 @@
 import { PrismaClient } from "@prisma/client";
 
 import { categories, products } from "../src/data/mock-products";
+import { realProducts } from "../src/data/real-products";
+
+const catalogProducts = [
+  ...products.filter((product) => product.categorySlug !== "pre-treino"),
+  ...realProducts,
+];
 
 const prisma = new PrismaClient();
 
@@ -30,7 +38,7 @@ async function seedCategories(): Promise<void> {
 }
 
 async function seedProducts(): Promise<void> {
-  for (const product of products) {
+  for (const product of catalogProducts) {
     const category = await prisma.category.findUnique({
       where: { slug: product.categorySlug },
     });
@@ -76,6 +84,20 @@ async function seedProducts(): Promise<void> {
         create: { id: offer.id, ...offerData },
       });
     }
+  }
+
+  // Desativa pré-treinos de demonstração que saíram do cadastro real.
+  const preWorkout = await prisma.category.findUnique({
+    where: { slug: "pre-treino" },
+  });
+  if (preWorkout) {
+    await prisma.product.updateMany({
+      where: {
+        categoryId: preWorkout.id,
+        slug: { notIn: realProducts.map((product) => product.slug) },
+      },
+      data: { isActive: false },
+    });
   }
 }
 
