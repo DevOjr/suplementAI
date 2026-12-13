@@ -28,7 +28,7 @@ Regras:
 
 ### 1.2 Pré-treinos reais (desde 2026-12-13)
 
-Os 5 pré-treinos com preço coletado e link real de afiliado do Mercado Livre ficam versionados em `src/data/real-products.ts`. O catálogo já serve esses produtos no lugar dos pré-treinos de demonstração. Rodar `npx prisma db seed` persiste produtos e ofertas no banco e liga o registro de cliques (`ClickEvent`) dessas ofertas; sem o seed, a saída `/api/out/[offerId]` funciona, mas o clique não é registrado. Preço e avaliação são da coleta de 2026-12-13 e devem ser reconferidos na seleção diária.
+Os 5 pré-treinos com preço coletado e link real de afiliado do Mercado Livre ficam versionados em `src/data/real-products.ts`. O catálogo já serve esses produtos no lugar dos pré-treinos de demonstração. Rodar `npx prisma db seed` persiste produtos e ofertas no banco e liga o registro de cliques (`ClickEvent`) dessas ofertas; sem o seed, a saída `/api/out/[offerId]` funciona, mas o clique não é registrado. Preço e avaliação são da coleta de 2026-12-13 e devem ser reconferidos na seleção diária. Foto: validar a URL antes de cadastrar — baixar a imagem e confirmar que é o produto; URL do mlstatic que redireciona para `img-not-available` é foto morta e não entra. Link de afiliado: conferir se o redirecionamento carrega `matt_word=suplementai` e, quando o Mercado Livre liberar a página, se título e preço batem com o anúncio coletado.
 
 ### 1.3 Via Prisma Studio (ajustes pontuais)
 
