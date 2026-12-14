@@ -13,24 +13,14 @@ export function Navbar() {
       <div className="container flex h-16 items-center justify-between gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
-            src="/images/brand/logo-icon.png"
+            src="/images/brand/logo-suplementai.svg"
             alt="SuplementAI"
-            width={52}
-            height={52}
-            sizes="(max-width: 640px) 44px, 52px"
-            className="h-11 w-11 shrink-0 rounded-2xl object-contain sm:h-[52px] sm:w-[52px]"
+            width={603}
+            height={257}
+            sizes="(max-width: 640px) 132px, 160px"
+            className="h-11 w-auto shrink-0 object-contain sm:h-[52px]"
             priority
           />
-          <span className="text-2xl font-black tracking-tight text-slate-950 sm:text-[26px]">
-            Suplement
-            <span className="relative text-[#2F64D6]">
-              AI
-              <span
-                aria-hidden="true"
-                className="absolute -right-1.5 top-0.5 h-1.5 w-1.5 rounded-full bg-[#F14E95]"
-              />
-            </span>
-          </span>
         </Link>
 
         <nav className="flex items-center gap-0.5">
