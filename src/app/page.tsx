@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck, TrendingDown } from "lucide-react";
 import { CurationCriteria } from "@/components/curation-criteria";
 import { ProductCard } from "@/components/product-card";
 import { ScrollSupplementStageLoader } from "@/components/three/scroll-supplement-stage-loader";
+import { BlackJarLoader } from "@/components/three/black-jar-loader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -167,6 +168,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <BlackJarLoader />
       <ScrollSupplementStageLoader comparison={comparison} />
 
       {/* Critérios de curadoria — mascotes oficiais integrados com tom adulto. */}
