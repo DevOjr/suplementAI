@@ -14,23 +14,23 @@ export default async function HomePage() {
     {label:"Pré-Treino",href:"/produtos?categoria=pre-treino"},
   ];
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-28 pt-6 md:pb-14">
-      <section className="relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-sm ring-1 ring-slate-100 sm:p-10">
-        <div aria-hidden className="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-[#FFD90F]" />
+    <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
+      <section className="relative overflow-hidden rounded-[2.5rem] bg-white p-7 shadow-sm ring-1 ring-slate-100 sm:p-14">
+        <div aria-hidden className="absolute -right-16 -top-16 h-[28rem] w-[28rem] rounded-full bg-[#FFD90F]" />
         <div className="relative grid items-center gap-6 sm:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#2F64D6]">Curadoria por custo por dose</span>
-            <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] text-slate-950 sm:text-5xl">
+            <h1 className="mt-4 text-6xl font-extrabold leading-[0.98] text-slate-950 sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
             </h1>
-            <p className="mt-4 text-slate-600">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
+            <p className="mt-6 text-lg text-slate-600">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
             {hero && <p className="mt-4 inline-block rounded-full bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800 ring-1 ring-slate-100">{hero.totalServings} doses · {hero.servingSizeDesc} por dose</p>}
           </div>
           {hero && (
             <div className="relative text-center">
-              <Image src={hero.imageUrl} alt={hero.name} width={340} height={340} priority className="mx-auto h-72 w-72 object-contain drop-shadow-2xl sm:h-80 sm:w-80" />
-              <p className="absolute bottom-2 right-0 rotate-[-4deg] rounded-2xl bg-[#FFD90F] px-4 py-2 text-2xl font-extrabold text-slate-950 shadow-lg">
-                {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-xs font-bold">por dose</span>
+              <Image src={hero.imageUrl} alt={hero.name} width={520} height={520} priority className="mx-auto h-[26rem] w-[26rem] object-contain drop-shadow-2xl sm:h-[30rem] sm:w-[30rem]" />
+              <p className="absolute bottom-2 right-0 rotate-[-4deg] rounded-2xl bg-[#FFD90F] px-6 py-3 text-4xl font-extrabold text-slate-950 shadow-lg">
+                {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-base font-bold">por dose</span>
               </p>
             </div>
           )}
@@ -40,14 +40,14 @@ export default async function HomePage() {
       {hero && rival && (
         <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-extrabold text-slate-950">Comparador rápido</h2>
+            <h2 className="text-3xl font-extrabold text-slate-950">Comparador rápido</h2>
             <Link href="/comparador" className="text-sm font-bold text-[#2F64D6]">Ver tudo ›</Link>
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
               <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-3xl p-4 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
-                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-28 w-28 object-contain" />
+                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-44 w-44 object-contain" />
                 <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
                 {o && <p className="mt-1 font-extrabold text-slate-950">{formatBRL(o.priceInCents)}</p>}
                 <p className="font-bold text-emerald-600">{formatCostPerDose(getProductCostPerDose(p))} /dose</p>
@@ -60,7 +60,7 @@ export default async function HomePage() {
       <nav className="mt-6 flex flex-wrap gap-2" aria-label="Categorias">
         {cats.map((c,i)=>(<Link key={c.href} href={c.href} className={`rounded-full px-5 py-2.5 font-bold ${i===0?"bg-[#2F64D6] text-white":"bg-white text-slate-800 ring-1 ring-slate-200"}`}>{c.label}</Link>))}
       </nav>
-      <Link href="/comparador" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#F14E95] py-4 text-lg font-extrabold text-white shadow-lg shadow-pink-200">
+      <Link href="/comparador" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#F14E95] py-5 text-2xl font-extrabold text-white shadow-lg shadow-pink-200">
         Comparar agora <ArrowRight size={22} />
       </Link>
       <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600">
@@ -71,13 +71,13 @@ export default async function HomePage() {
 
       <section className="mt-10">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-extrabold text-slate-950">Ofertas em alta</h2>
+          <h2 className="text-3xl font-extrabold text-slate-950">Ofertas em alta</h2>
           <Link href="/ofertas" className="text-sm font-bold text-[#2F64D6]">Ver todas ›</Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {ordered.slice(0,5).map(p=>{const o=getBestOffer(p);return (
             <Link key={p.id} href={`/produtos/${p.slug}`} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-32 w-32 object-contain" />
+              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-40 w-40 object-contain" />
               <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
               <p className="mt-1 text-lg font-extrabold text-slate-950">{formatCostPerDose(getProductCostPerDose(p))}<span className="text-xs text-slate-500"> /dose</span></p>
               {o && <p className="text-sm text-slate-500">Pote {formatBRL(o.priceInCents)}</p>}
