@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "acdn-us.mitiendanube.com" },
       { protocol: "https", hostname: "machadosupermercados.agilecdn.com.br" },
       { protocol: "https", hostname: "images-cdn.kyte.site" },
+      { protocol: "https", hostname: "meumundofit.com.br" },
+      { protocol: "https", hostname: "assets.pechinchou.com.br" },
     ],
   },
 };
