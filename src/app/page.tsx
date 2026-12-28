@@ -15,7 +15,7 @@ export default async function HomePage() {
   ];
   return (
     <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
-      <section className="overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100"><Image src="/images/hero-mockup.svg" alt="Compare o custo por dose" width={787} height={829} priority className="h-auto w-full" /></section>
+      <section className="overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100"><Image src="/images/hero-mockup.svg" alt="Compare o custo por dose" width={807} height={844} priority className="h-auto w-full" /></section>
 
       {hero && rival && (
         <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
