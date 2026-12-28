@@ -28,7 +28,7 @@ export default async function HomePage() {
           </div>
           {hero && (
             <div className="relative text-center">
-              <Image src="/images/brand/mascote-ofertas.png" alt="Mascote Suplementaí" width={150} height={150} className="absolute right-1 top-0 z-10 h-24 w-24 object-contain sm:h-32 sm:w-32" />
+              <Image src="/images/brand/mascote-ofertas.png" alt="Mascote Suplementaí" width={150} height={150} className="absolute right-1 top-0 z-10 h-24 w-24 object-contain mix-blend-multiply sm:h-32 sm:w-32" />
               <Image src={hero.imageUrl} alt={hero.name} width={520} height={520} priority className="mx-auto h-[15rem] w-[15rem] max-w-full translate-x-0 object-contain mix-blend-multiply sm:h-[30rem] sm:w-[30rem] sm:translate-x-0" />
               <p className="absolute bottom-2 right-1 rotate-[-4deg] rounded-2xl bg-[#FFD90F] px-4 py-2 text-2xl font-extrabold sm:px-6 sm:py-3 sm:text-4xl text-slate-950 shadow-lg">
                 {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-base font-bold">por dose</span>
@@ -48,7 +48,7 @@ export default async function HomePage() {
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
               <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-3xl p-4 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
-                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-44 w-44 object-contain" />
+                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-44 w-44 object-contain mix-blend-multiply" />
                 <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
                 {o && <p className="mt-1 font-extrabold text-slate-950">{formatBRL(o.priceInCents)}</p>}
                 <p className="font-bold text-emerald-600">{formatCostPerDose(getProductCostPerDose(p))} /dose</p>
@@ -78,7 +78,7 @@ export default async function HomePage() {
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {ordered.slice(0,5).map(p=>{const o=getBestOffer(p);return (
             <Link key={p.id} href={`/produtos/${p.slug}`} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-40 w-40 object-contain" />
+              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-40 w-40 object-contain mix-blend-multiply" />
               <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
               <p className="mt-1 text-lg font-extrabold text-slate-950">{formatCostPerDose(getProductCostPerDose(p))}<span className="text-xs text-slate-500"> /dose</span></p>
               {o && <p className="text-sm text-slate-500">Pote {formatBRL(o.priceInCents)}</p>}
