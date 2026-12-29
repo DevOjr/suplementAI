@@ -14,7 +14,7 @@ export default async function HomePage() {
     {label:"Pré-Treino",href:"/produtos?categoria=pre-treino"},
   ];
   return (
-    <div className="mx-auto w-full max-w-[390px] px-3 md:max-w-6xl pb-28 pt-3 md:pb-14">
+    <div className="mx-auto w-full max-w-[390px] overflow-x-hidden px-3 md:max-w-6xl pb-28 pt-3 md:pb-14">
       <section className="relative overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100">
         <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[115%_center] scale-[0.72] origin-right sm:object-center" />
         <div className="relative flex h-[370px] md:min-h-[32rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
@@ -43,7 +43,7 @@ export default async function HomePage() {
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
-              <Link key={p.id} href={`/produtos/${p.slug}`} className={`flex gap-2 rounded-2xl p-2 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
+              <Link key={p.id} href={`/produtos/${p.slug}`} className={`flex min-w-0 gap-2 overflow-hidden rounded-2xl p-2 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
                 <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-[75px] w-[63px] object-contain mix-blend-multiply" />
                 <p className="mt-2 text-[10.3px] font-bold leading-tight text-[#091b40]">{p.name}</p>
