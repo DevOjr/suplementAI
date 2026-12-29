@@ -30,7 +30,7 @@ export default async function HomePage() {
           {hero && (
             <div className="relative text-center">
               <Image src="/images/brand/mascote-ofertas.png" alt="Mascote Suplementaí" width={176} height={176} className="absolute -top-2 right-0 z-10 h-24 w-24 rounded-full object-cover shadow-lg ring-4 ring-white sm:h-36 sm:w-36" />
-              <Image src={hero.imageUrl} alt={hero.name} width={640} height={640} priority className="mx-auto h-[16rem] w-[16rem] max-w-none object-contain mix-blend-multiply sm:h-[28rem] sm:w-[28rem]" />
+              <Image src={hero.imageUrl} alt={hero.name} width={640} height={640} priority className="mx-auto h-[16rem] w-[16rem] max-w-none rounded-[2rem] bg-white object-contain shadow-xl sm:h-[28rem] sm:w-[28rem]" />
               <p className="absolute bottom-1 right-1 rotate-[-4deg] rounded-2xl bg-white px-4 py-2 text-2xl font-extrabold text-slate-950 shadow-lg ring-1 ring-slate-100 sm:text-4xl">
                 {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-xs font-bold text-slate-500 sm:text-sm">por dose</span>
               </p>
