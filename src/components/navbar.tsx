@@ -9,7 +9,7 @@ const navLinks = [
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 hidden md:block border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
       <div className="container flex h-14 items-center justify-between gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
