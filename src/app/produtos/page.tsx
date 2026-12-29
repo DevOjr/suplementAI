@@ -54,10 +54,10 @@ export default async function ProdutosPage({ searchParams }: CatalogPageProps) {
   });
 
   return (
-    <div className="container space-y-8 py-10">
+    <div className="mx-auto w-full max-w-[390px] space-y-4 bg-[#edf1f9] px-4 pb-28 pt-5 md:max-w-6xl">
       <header className="space-y-2">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Catálogo
+          Produtos
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
           Todos os produtos são exibidos com o custo por dose calculado a partir
@@ -80,7 +80,7 @@ export default async function ProdutosPage({ searchParams }: CatalogPageProps) {
       </p>
 
       {result.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {result.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} />
           ))}

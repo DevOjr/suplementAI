@@ -14,10 +14,10 @@ export default async function HomePage() {
     {label:"Pré-Treino",href:"/produtos?categoria=pre-treino"},
   ];
   return (
-    <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
+    <div className="mx-auto w-full max-w-[390px] px-3 md:max-w-6xl pb-28 pt-3 md:pb-14">
       <section className="relative overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100">
         <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[115%_center] scale-[0.72] origin-right sm:object-center" />
-        <div className="relative flex min-h-[24rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
+        <div className="relative flex h-[370px] md:min-h-[32rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
           <div className="max-w-[56%] relative z-10 sm:max-w-[46%]">
             <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120<br/>lojas comparadas</span>
             <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.02] tracking-tight text-[#0B1F4B] sm:text-7xl">
