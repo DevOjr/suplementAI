@@ -20,7 +20,7 @@ export default async function HomePage() {
         <div className="relative flex h-[370px] md:min-h-[32rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
           <div className="max-w-[56%] relative z-10 sm:max-w-[46%]">
             <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120<br/>lojas comparadas</span>
-            <h1 className="mt-4 text-[2rem] font-extrabold leading-[1.02] tracking-tight text-[#0B1F4B] sm:text-7xl">
+            <h1 className="mt-4 text-[33px] font-extrabold leading-[1.05] tracking-tight text-[#0B1F4B] sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
             </h1>
             <p className="mt-4 text-sm leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
@@ -38,15 +38,15 @@ export default async function HomePage() {
       {hero && rival && (
         <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold tracking-tight text-[#0B1F4B] sm:text-2xl"><span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2F64D6] align-middle text-sm text-white">⇄</span>Comparador rápido</h2>
+            <h2 className="text-[13px] font-bold tracking-tight text-[#091b40] sm:text-2xl"><span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2F64D6] align-middle text-sm text-white">⇄</span>Comparador rápido</h2>
             <Link href="/comparador" className="text-sm font-bold text-[#2F64D6]">Ver tudo ›</Link>
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
               <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-2xl p-3 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
-                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-28 w-28 object-contain mix-blend-multiply" />
-                <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
+                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-[75px] w-[63px] object-contain mix-blend-multiply" />
+                <p className="mt-2 text-[10.3px] font-bold leading-tight text-[#091b40]">{p.name}</p>
                 {o && <p className="mt-1 font-extrabold text-slate-950">{formatBRL(o.priceInCents)}</p>}
                 <p className="font-bold text-emerald-600">{formatCostPerDose(getProductCostPerDose(p))} /dose</p>
               </Link>);})}
@@ -76,7 +76,7 @@ export default async function HomePage() {
           {ordered.slice(0,5).map(p=>{const o=getBestOffer(p);return (
             <Link key={p.id} href={`/produtos/${p.slug}`} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
               <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-40 w-40 object-contain mix-blend-multiply" />
-              <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
+              <p className="mt-2 text-[10.3px] font-bold leading-tight text-[#091b40]">{p.name}</p>
               <p className="mt-1 text-lg font-extrabold text-slate-950">{formatCostPerDose(getProductCostPerDose(p))}<span className="text-xs text-slate-500"> /dose</span></p>
               {o && <p className="text-sm text-slate-500">Pote {formatBRL(o.priceInCents)}</p>}
             </Link>);})}
