@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Plus_Jakarta_Sans } from "next/font/google";
-
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400","500","600","700","800"] });
 
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
@@ -34,7 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className={`${jakarta.className} min-h-screen bg-gradient-to-b from-[#EAF4FF] via-[#F4F9FF] to-[#E3F0FF] antialiased`}>
+      <body className="min-h-screen font-[ui-rounded,system-ui,sans-serif] bg-gradient-to-b from-[#EAF4FF] via-[#F4F9FF] to-[#E3F0FF] antialiased`}>
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
