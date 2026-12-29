@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen font-[ui-rounded,system-ui,sans-serif] bg-gradient-to-b from-[#EAF4FF] via-[#F4F9FF] to-[#E3F0FF] antialiased`}>
+      <body className="min-h-screen font-[ui-rounded,system-ui,sans-serif] bg-gradient-to-b from-[#EAF4FF] via-[#F4F9FF] to-[#E3F0FF] antialiased">
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
