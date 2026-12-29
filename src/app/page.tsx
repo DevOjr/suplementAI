@@ -16,9 +16,9 @@ export default async function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
       <section className="relative overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100">
-        <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[92%_center] scale-[0.94] origin-right sm:object-center" />
+        <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[100%_center] scale-[0.88] origin-right sm:object-center" />
         <div className="relative flex min-h-[28rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
-          <div className="max-w-[54%] sm:max-w-[46%]">
+          <div className="max-w-[50%] sm:max-w-[46%]">
             <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120 lojas comparadas</span>
             <h1 className="mt-4 text-[2.3rem] font-extrabold leading-[1.02] tracking-tight text-[#0B1F4B] sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
