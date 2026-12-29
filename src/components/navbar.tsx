@@ -10,7 +10,7 @@ const navLinks = [
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between gap-3">
+      <div className="container flex h-14 items-center justify-between gap-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
             src="/images/brand/logo-suplementai.svg"
@@ -18,7 +18,7 @@ export function Navbar() {
             width={603}
             height={257}
             sizes="(max-width: 640px) 132px, 160px"
-            className="h-11 w-auto shrink-0 object-contain sm:h-[52px]"
+            className="h-10 w-auto shrink-0 object-contain sm:h-[52px]"
             priority
           />
         </Link>
