@@ -17,16 +17,16 @@ export default async function HomePage() {
     <div className="mx-auto w-full max-w-[390px] overflow-x-hidden px-3 md:max-w-6xl pb-28 pt-3 md:pb-14">
       <section className="relative overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100">
         <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[115%_center] scale-[0.72] origin-right sm:object-center" />
-        <div className="relative flex h-[370px] md:min-h-[32rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
+        <div className="relative flex h-[340px] md:min-h-[32rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
           <div className="max-w-[56%] relative z-10 sm:max-w-[46%]">
             <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120<br/>lojas comparadas</span>
             <h1 className="mt-4 text-[33px] font-extrabold leading-[1.05] tracking-tight text-[#0B1F4B] sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
             </h1>
-            <p className="mt-4 text-sm leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
+            <p className="mt-4 text-[9.6px] leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
             {hero && <p className="mt-4 inline-block rounded-full bg-white/95 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-slate-800 sm:px-4 sm:py-2 sm:text-sm shadow-sm ring-1 ring-slate-100"><span className="text-[#7C5CFF]">⧉</span> {hero.totalServings} doses · {hero.servingSizeDesc} por dose</p>}
           </div>
-          <p className="absolute right-3 top-16 rotate-[3deg] rounded-2xl bg-white px-3 py-2 text-sm font-extrabold leading-tight text-emerald-600 shadow-lg sm:right-10 sm:top-8 sm:text-base">↘ até 32%<span className="block">mais barato</span></p>
+          <p className="absolute right-3 top-16 rotate-[3deg] rounded-2xl bg-white px-3 py-2 text-[10.4px] font-bold leading-tight text-emerald-600 shadow-lg sm:right-10 sm:top-8 sm:text-base">↘ até 32%<span className="block">mais barato</span></p>
           {hero && (
             <p className="absolute bottom-10 right-2 rotate-[-4deg] rounded-2xl bg-[#FFD90F] px-4 py-2 text-2xl font-extrabold text-slate-950 shadow-lg border-2 border-dashed border-white outline outline-2 outline-[#FFD90F] sm:bottom-8 sm:right-10 sm:px-6 sm:py-3 sm:text-4xl">
               {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-xs font-bold sm:text-sm">por dose</span>
@@ -55,7 +55,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <nav className="mt-3 flex flex-wrap gap-2" aria-label="Categorias">
+      <nav className="mt-3 flex flex-wrap justify-center gap-2" aria-label="Categorias">
         {cats.map((c,i)=>(<Link key={c.href} href={c.href} className={`rounded-full px-4 py-2 text-[11.3px] font-bold ${i===0?"bg-[#2F64D6] text-white":"bg-white text-slate-800 ring-1 ring-slate-200"}`}>{c.label}</Link>))}
       </nav>
       <Link href="/comparador" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#F14E95] py-3 text-[19px] font-extrabold text-white shadow-lg shadow-pink-200">
