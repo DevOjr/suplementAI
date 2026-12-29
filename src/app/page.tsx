@@ -15,7 +15,29 @@ export default async function HomePage() {
   ];
   return (
     <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
-      <section className="overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100"><Image src="/images/hero-mockup.svg" alt="Compare o custo por dose" width={807} height={688} priority className="h-auto w-full" /></section>
+      <section className="relative overflow-hidden rounded-[2rem] bg-[#F8FAFC] shadow-sm ring-1 ring-slate-100">
+        <div aria-hidden className="absolute -right-20 -top-24 h-[26rem] w-[26rem] rounded-full bg-[#FFD90F] sm:h-[34rem] sm:w-[34rem]" />
+        <div aria-hidden className="absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-[#70D1FE]/30 blur-2xl" />
+        <div className="relative grid grid-cols-[1.05fr_1fr] items-center gap-1 p-5 sm:gap-6 sm:p-12">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm ring-1 ring-slate-100">📊 Mais de 120 lojas comparadas</span>
+            <h1 className="mt-4 text-[2.6rem] font-extrabold leading-[0.98] tracking-tight text-slate-950 sm:text-7xl">
+              Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
+            {hero && <p className="mt-4 inline-block rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-100">{hero.totalServings} doses · {hero.servingSizeDesc} por dose</p>}
+          </div>
+          {hero && (
+            <div className="relative text-center">
+              <Image src="/images/brand/mascote-ofertas.png" alt="Mascote Suplementaí" width={176} height={176} className="absolute -top-2 right-0 z-10 h-24 w-24 rounded-full object-cover shadow-lg ring-4 ring-white sm:h-36 sm:w-36" />
+              <Image src={hero.imageUrl} alt={hero.name} width={640} height={640} priority className="mx-auto h-[16rem] w-[16rem] max-w-none object-contain mix-blend-multiply sm:h-[28rem] sm:w-[28rem]" />
+              <p className="absolute bottom-1 right-1 rotate-[-4deg] rounded-2xl bg-white px-4 py-2 text-2xl font-extrabold text-slate-950 shadow-lg ring-1 ring-slate-100 sm:text-4xl">
+                {formatCostPerDose(getProductCostPerDose(hero))}<span className="block text-xs font-bold text-slate-500 sm:text-sm">por dose</span>
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
       {hero && rival && (
         <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
