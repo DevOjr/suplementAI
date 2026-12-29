@@ -36,7 +36,7 @@ export default async function HomePage() {
       </section>
 
       {hero && rival && (
-        <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
+        <section className="mt-3 rounded-[18px] bg-white p-3 shadow-sm ring-1 ring-slate-100 sm:p-7">
           <div className="flex items-center justify-between">
             <h2 className="text-[13px] font-bold tracking-tight text-[#091b40] sm:text-2xl"><span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2F64D6] align-middle text-sm text-white">⇄</span>Comparador rápido</h2>
             <Link href="/comparador" className="text-sm font-bold text-[#2F64D6]">Ver tudo ›</Link>
@@ -55,10 +55,10 @@ export default async function HomePage() {
         </section>
       )}
 
-      <nav className="mt-6 flex flex-wrap gap-2" aria-label="Categorias">
-        {cats.map((c,i)=>(<Link key={c.href} href={c.href} className={`rounded-full px-5 py-2.5 font-bold ${i===0?"bg-[#2F64D6] text-white":"bg-white text-slate-800 ring-1 ring-slate-200"}`}>{c.label}</Link>))}
+      <nav className="mt-3 flex flex-wrap gap-2" aria-label="Categorias">
+        {cats.map((c,i)=>(<Link key={c.href} href={c.href} className={`rounded-full px-4 py-2 text-[11.3px] font-bold ${i===0?"bg-[#2F64D6] text-white":"bg-white text-slate-800 ring-1 ring-slate-200"}`}>{c.label}</Link>))}
       </nav>
-      <Link href="/comparador" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#F14E95] py-5 text-2xl font-extrabold text-white shadow-lg shadow-pink-200">
+      <Link href="/comparador" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-[#F14E95] py-3 text-[19px] font-extrabold text-white shadow-lg shadow-pink-200">
         Comparar agora <ArrowRight size={22} />
       </Link>
       <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600">
@@ -67,7 +67,7 @@ export default async function HomePage() {
         <li className="flex items-center gap-1.5"><UserX size={17} className="text-amber-500"/>Sem cadastro</li>
       </ul>
 
-      <section className="mt-10">
+      <section className="mt-5">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">Ofertas em alta</h2>
           <Link href="/ofertas" className="text-sm font-bold text-[#2F64D6]">Ver todas ›</Link>
@@ -75,7 +75,7 @@ export default async function HomePage() {
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {ordered.slice(0,5).map(p=>{const o=getBestOffer(p);return (
             <Link key={p.id} href={`/produtos/${p.slug}`} className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-100">
-              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-40 w-40 object-contain mix-blend-multiply" />
+              <Image src={p.imageUrl} alt={p.name} width={160} height={160} className="mx-auto h-[62px] w-[56px] object-contain mix-blend-multiply" />
               <p className="mt-2 text-[10.3px] font-bold leading-tight text-[#091b40]">{p.name}</p>
               <p className="mt-1 text-lg font-extrabold text-slate-950">{formatCostPerDose(getProductCostPerDose(p))}<span className="text-xs text-slate-500"> /dose</span></p>
               {o && <p className="text-sm text-slate-500">Pote {formatBRL(o.priceInCents)}</p>}
