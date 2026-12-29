@@ -43,9 +43,9 @@ export default async function HomePage() {
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
-              <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-3xl p-4 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
+              <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-2xl p-3 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
-                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-44 w-44 object-contain mix-blend-multiply" />
+                <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-28 w-28 object-contain mix-blend-multiply" />
                 <p className="mt-2 text-sm font-bold leading-tight text-slate-900">{p.name}</p>
                 {o && <p className="mt-1 font-extrabold text-slate-950">{formatBRL(o.priceInCents)}</p>}
                 <p className="font-bold text-emerald-600">{formatCostPerDose(getProductCostPerDose(p))} /dose</p>
