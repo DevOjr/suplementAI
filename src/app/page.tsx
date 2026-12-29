@@ -43,7 +43,7 @@ export default async function HomePage() {
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
             {[hero,rival].map((p,i)=>{const o=getBestOffer(p);return (
-              <Link key={p.id} href={`/produtos/${p.slug}`} className={`rounded-2xl p-3 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
+              <Link key={p.id} href={`/produtos/${p.slug}`} className={`flex gap-2 rounded-2xl p-2 ring-1 ${i===0?"bg-emerald-50/60 ring-emerald-200":"bg-slate-50 ring-slate-100"}`}>
                 {i===0 && <span className="rounded-full bg-emerald-500 px-2 py-0.5 text-[11px] font-extrabold text-white">MAIS BARATO</span>}
                 <Image src={p.imageUrl} alt={p.name} width={140} height={140} className="mx-auto mt-2 h-[75px] w-[63px] object-contain mix-blend-multiply" />
                 <p className="mt-2 text-[10.3px] font-bold leading-tight text-[#091b40]">{p.name}</p>
