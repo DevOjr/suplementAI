@@ -16,11 +16,11 @@ export default async function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-3 pb-28 pt-3 md:pb-14">
       <section className="relative overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-slate-100">
-        <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[88%_center] sm:object-center" />
+        <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[92%_center] scale-[0.94] origin-right sm:object-center" />
         <div className="relative flex min-h-[28rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
           <div className="max-w-[54%] sm:max-w-[46%]">
             <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120 lojas comparadas</span>
-            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[0.98] tracking-tight text-slate-950 sm:text-7xl">
+            <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[0.98] tracking-tight text-[#0B1F4B] sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
             </h1>
             <p className="mt-4 text-sm leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
@@ -37,7 +37,7 @@ export default async function HomePage() {
       {hero && rival && (
         <section className="mt-6 rounded-[2rem] bg-white p-5 shadow-sm ring-1 ring-slate-100 sm:p-7">
           <div className="flex items-center justify-between">
-            <h2 className="text-3xl font-extrabold text-slate-950">Comparador rápido</h2>
+            <h2 className="text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">Comparador rápido</h2>
             <Link href="/comparador" className="text-sm font-bold text-[#2F64D6]">Ver tudo ›</Link>
           </div>
           <div className="relative mt-4 grid grid-cols-2 gap-3">
@@ -68,7 +68,7 @@ export default async function HomePage() {
 
       <section className="mt-10">
         <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-extrabold text-slate-950">Ofertas em alta</h2>
+          <h2 className="text-2xl font-extrabold text-[#0B1F4B] sm:text-3xl">Ofertas em alta</h2>
           <Link href="/ofertas" className="text-sm font-bold text-[#2F64D6]">Ver todas ›</Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
