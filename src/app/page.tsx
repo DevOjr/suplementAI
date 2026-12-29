@@ -19,12 +19,12 @@ export default async function HomePage() {
         <Image src="/images/hero-arte.svg" alt="" width={1600} height={1200} priority className="absolute inset-0 h-full w-full object-cover object-[88%_center] sm:object-center" />
         <div className="relative flex min-h-[28rem] flex-col justify-center p-5 sm:min-h-[32rem] sm:p-12">
           <div className="max-w-[54%] sm:max-w-[46%]">
-            <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100">📊 Mais de 120 lojas comparadas</span>
+            <span className="inline-flex items-center gap-2 rounded-2xl bg-white/95 whitespace-nowrap px-2.5 py-1.5 text-[11px] font-bold text-slate-700 sm:px-3 sm:py-2 sm:text-xs shadow-sm ring-1 ring-slate-100"><span className="text-[#2F64D6]">▂▄▆</span> Mais de 120 lojas comparadas</span>
             <h1 className="mt-4 text-[2.1rem] font-extrabold leading-[0.98] tracking-tight text-slate-950 sm:text-7xl">
               Compare o <span className="text-[#2F64D6] underline decoration-[#FFD90F] decoration-4 underline-offset-4">custo</span> por dose
             </h1>
             <p className="mt-4 text-sm leading-snug text-slate-600 sm:text-lg">Descubra quanto você realmente paga em cada dose e economize no seu suplemento.</p>
-            {hero && <p className="mt-4 inline-block rounded-full bg-white/95 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-slate-800 sm:px-4 sm:py-2 sm:text-sm shadow-sm ring-1 ring-slate-100">{hero.totalServings} doses · {hero.servingSizeDesc} por dose</p>}
+            {hero && <p className="mt-4 inline-block rounded-full bg-white/95 whitespace-nowrap px-3 py-1.5 text-xs font-bold text-slate-800 sm:px-4 sm:py-2 sm:text-sm shadow-sm ring-1 ring-slate-100"><span className="text-[#7C5CFF]">⧉</span> {hero.totalServings} doses · {hero.servingSizeDesc} por dose</p>}
           </div>
           {hero && (
             <p className="absolute bottom-4 right-3 rotate-[-4deg] rounded-2xl bg-[#FFD90F] px-4 py-2 text-2xl font-extrabold text-slate-950 shadow-lg ring-2 ring-dashed ring-white sm:bottom-8 sm:right-10 sm:px-6 sm:py-3 sm:text-4xl">
