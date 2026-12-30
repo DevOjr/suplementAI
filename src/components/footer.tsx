@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 
 export function Footer() {
   return (
-    <footer className="hidden md:block border-t border-slate-200/80 bg-white">
+    <footer className="border-t border-slate-200/80 bg-white">
       <div className="container space-y-6 py-12">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-3">
