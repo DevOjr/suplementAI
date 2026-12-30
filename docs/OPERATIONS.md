@@ -134,3 +134,10 @@ Objetivo: mover a produção de `https://suplementai-five.vercel.app` para `http
 - [Arquitetura](ARCHITECTURE.md)
 - [Plano do projeto](PROJECT_PLAN.md)
 - [Instruções para agentes](../AGENTS.md)
+
+## Home fechada 2026-12-29
+- Hero: plano de fundo exportado direto do Figma (tags estáticas embutidas, não clicáveis), logo transparente oficial por cima, título/subtexto em código nas métricas do protótipo, sublinhado curvo de "custo" como elemento. Sem top bar no mobile.
+- Comparador rápido: cards em linha clicáveis para o produto específico, selo MAIS BARATO visível, Ver tudo para /comparador, rodapé duas tags juntas com separador.
+- Categorias: tags largura igual, nenhuma marcada por padrão, clique navega para /produtos filtrado; selecionada azul. Botão Comparar agora 358x43 raio 15 degradê rosa para /comparador. Indicadores escudo/loja/coração com separadores.
+- Ofertas em alta: rolagem horizontal, card clica no produto específico, foto conferida no cadastro (Hórus corrigida).
+- Navegação: bottom bar web mobile Início/Produtos/Comparar/Ofertas; desktop menu no topo.
