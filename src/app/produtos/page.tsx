@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SearchX } from "lucide-react";
 
 import { CatalogControls } from "@/components/catalog-controls";
@@ -54,7 +55,7 @@ export default async function ProdutosPage({ searchParams }: CatalogPageProps) {
   });
 
   return (
-    <div className="mx-auto w-full max-w-[390px] space-y-4 bg-[#f3f7ff] px-[14px] pb-28 pt-[14px] md:max-w-6xl"><form action="/produtos" className="flex h-[42px] items-center gap-[8px] rounded-full border border-[#dce4f0] bg-white px-[14px] shadow-sm"><span className="text-[#1247d0]">⌕</span><input name="q" placeholder="Buscar suplemento, marca..." className="w-full bg-transparent text-[12px] outline-none placeholder:text-slate-400"/><button className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#ffd90f] text-[13px]">⌕</button></form>
+    <div className="mx-auto w-full max-w-[390px] space-y-4 bg-[#f3f7ff] px-[14px] pb-28 pt-[14px] md:max-w-6xl"><div className="relative -mx-[14px] -mt-[14px]"><Image src="/images/produtos-topo.svg" alt="" width={390} height={120} className="h-[120px] w-[390px] object-cover"/></div><form action="/produtos" className="flex h-[42px] items-center gap-[8px] rounded-full border border-[#dce4f0] bg-white px-[14px] shadow-sm"><span className="text-[#1247d0]">⌕</span><input name="q" placeholder="Buscar suplemento, marca..." className="w-full bg-transparent text-[12px] outline-none placeholder:text-slate-400"/><button className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#ffd90f] text-[13px]">⌕</button></form>
       <header className="space-y-2">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
           Produtos
