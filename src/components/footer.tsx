@@ -1,10 +1,12 @@
+"use client";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 
 import { Separator } from "@/components/ui/separator";
 
-export function Footer() {
+export function Footer() { const pathname=usePathname(); if(pathname==="/produtos") return null;
   return (
     <footer className="border-t border-slate-200/80 bg-white">
       <div className="container space-y-6 py-12">
