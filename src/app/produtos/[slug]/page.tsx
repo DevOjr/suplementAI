@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calculator, ExternalLink, Star } from "lucide-react";
+import { ArrowLeft, ExternalLink, Heart, Share2, ShieldCheck, Star } from "lucide-react";
 
 import { ProductStickyCtaLoader } from "@/components/product-sticky-cta-loader";
 import { ProductGallery } from "@/components/product-gallery";
@@ -64,214 +64,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const costPerDose = getProductCostPerDose(product);
   const bestPrice = bestOffer?.priceInCents ?? 0;
 
+  const others=(await fetchProducts()).filter(x=>x.categorySlug===product.categorySlug&&x.id!==product.id).sort((a,b)=>getProductCostPerDose(a)-getProductCostPerDose(b)).slice(0,3);
   return (
-    <div className="container space-y-8 py-10 pb-28 md:pb-10">
-      <Button asChild variant="ghost" size="sm" className="-ml-2">
-        <Link href="/produtos">
-          <ArrowLeft className="h-4 w-4" />
-          Voltar ao catálogo
-        </Link>
-      </Button>
-
-      <div className="grid gap-8 lg:grid-cols-2">
-        <ProductGallery
-          media={
-            product.media ??
-            (product.images ?? [product.imageUrl]).map((src) => ({
-              type: "image" as const,
-              src,
-            }))
-          }
-          alt={`${product.name} — ${product.brand}`}
-          badge={product.badge}
-        />
-
-        <div className="space-y-5">
-          <div className="space-y-2">
-            {category ? (
-              <Link
-                href={`/produtos?categoria=${category.slug}`}
-                className="text-xs font-bold uppercase tracking-wide text-[#2F64D6] hover:underline"
-              >
-                {category.name}
-              </Link>
-            ) : null}
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-              {product.name}
-            </h1>
-            <p className="text-base font-semibold text-muted-foreground">
-              {product.brand}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 text-sm">
-            <Star className="h-4 w-4 fill-[#FFD90F] text-[#e0b900]" />
-            <span className="font-semibold tabular-nums">
-              {product.rating.toFixed(1)}
-            </span>
-            <span className="text-muted-foreground">
-              ({product.reviewCount} avaliações)
-            </span>
-          </div>
-
-          <p className="text-sm text-muted-foreground">
-            {product.description}
-          </p>
-
-          {/* Protagonista: custo por dose acima do preço total do pote. */}
-          <div className="rounded-2xl border border-[#FFD90F] bg-[#FFD90F]/25 px-5 py-4">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-600">
-              Custo por dose
-            </p>
-            <p className="flex items-baseline gap-1 text-slate-950">
-              <span className="text-5xl font-extrabold leading-none tabular-nums">
-                {formatBRL(costPerDose)}
-              </span>
-              <span className="text-base font-bold text-slate-700">
-                / dose
-              </span>
-            </p>
-            <p className="mt-1 text-xs font-semibold text-slate-600">
-              {product.totalServings} doses por pote · dose de{" "}
-              {product.servingSizeDesc}
-            </p>
-          </div>
-
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-slate-500">Menor preço encontrado</span>
-            <span className="text-lg font-bold tabular-nums text-slate-500">
-              {formatBRL(bestPrice)}
-            </span>
-          </div>
-
-          {bestOffer ? (
-            <Button asChild size="lg" className="group w-full">
-              <a
-                href={`/api/out/${bestOffer.id}`}
-                target="_blank"
-                rel="nofollow sponsored noopener"
-              >
-                <ExternalLink className="h-4 w-4" />
-                {storeCtaLabel(bestOffer.store)}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </a>
-            </Button>
-          ) : (
-            <Button variant="secondary" size="lg" className="w-full" disabled>
-              Sem oferta disponível
-            </Button>
-          )}
-
-          <p className="text-xs text-muted-foreground">
-            Link de afiliado: podemos receber comissão pela compra, sem custo
-            adicional para você. Preço e disponibilidade são definidos pela
-            loja.
-          </p>
-        </div>
-      </div>
-
-      <Card>
-        <CardContent className="space-y-3 pt-6">
-          <div className="flex items-center gap-2">
-            <Calculator className="h-5 w-5 text-[#2F64D6]" />
-            <h2 className="text-lg font-extrabold text-slate-950">
-              Como calculamos
-            </h2>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Dividimos o preço do pote pela quantidade de doses informada pelo
-            fabricante. É a única forma honesta de comparar produtos com
-            tamanhos e porções diferentes.
-          </p>
-          <div className="rounded-xl bg-slate-50 px-4 py-3 font-mono text-sm text-slate-700">
-            {formatBRL(bestPrice)} ÷ {product.totalServings} doses (
-            {product.servingSizeDesc}) ={" "}
-            <span className="font-bold text-slate-950">
-              {formatBRL(costPerDose)} por dose
-            </span>
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Referência: {formatBRL(calculateCostPerDose(1000, product.totalServings))} por dose
-            a cada R$ 10,00 de preço.
-          </p>
-        </CardContent>
-      </Card>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-slate-950">
-          Comparativo de ofertas
-        </h2>
-        <div className="space-y-3">
-          {product.offers.map((offer) => {
-            const offerCostPerDose = calculateCostPerDose(
-              offer.priceInCents,
-              product.totalServings,
-            );
-            const isBest = offer.id === bestOffer?.id;
-
-            return (
-              <Card
-                key={offer.id}
-                className={
-                  isBest
-                    ? "ring-1 ring-[#FFD90F]"
-                    : undefined
-                }
-              >
-                <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <p className="text-base font-bold text-slate-950">
-                        {offer.store}
-                      </p>
-                      {isBest ? (
-                        <Badge variant="dose">Menor custo</Badge>
-                      ) : null}
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                      {formatBRL(offerCostPerDose)} por dose ·{" "}
-                      {offer.inStock ? "Em estoque" : "Indisponível"}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-4 sm:justify-end">
-                    <span className="text-lg font-bold tabular-nums text-slate-950">
-                      {formatBRL(offer.priceInCents)}
-                    </span>
-                    <Button asChild variant={isBest ? "default" : "outline"}>
-                      <a
-                        href={`/api/out/${offer.id}`}
-                        target="_blank"
-                        rel="nofollow sponsored noopener"
-                      >
-                        Ir para {offer.store}
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-
-        <Separator />
-        <p className="text-xs text-muted-foreground">
-          Preços de referência do catálogo, atualizados em{" "}
-          {product.offers[0]?.collectedAt ?? "—"}. Preço e disponibilidade são
-          definidos pela loja e podem mudar a qualquer momento.
-        </p>
-      </section>
-
-      {/* Sticky CTA mobile — só no cliente, reforça o custo por dose. */}
-      {bestOffer ? (
-        <ProductStickyCtaLoader
-          offerId={bestOffer.id}
-          ctaLabel="Ver oferta"
-          costPerDoseLabel={formatBRL(costPerDose)}
-          servingSizeDesc={product.servingSizeDesc}
-        />
-      ) : null}
+    <div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-3xl">
+      <div className="flex items-center justify-between"><Link href="/produtos" className="text-[#091b40]"><ArrowLeft size={20}/></Link><span className="text-[20px] font-black italic text-[#1247d0]">Suplementa<span className="text-[#f14e95]">í</span></span><div className="flex gap-[8px]"><span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white shadow-sm"><Share2 size={14}/></span><span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white shadow-sm"><Heart size={14} className="text-[#f14e95]"/></span></div></div>
+      <p className="mt-[10px] text-[9px] text-slate-500">Início &nbsp;›&nbsp; {category?.name} &nbsp;›&nbsp; <span className="font-bold text-[#1247d0]">{product.brand}</span></p>
+      <div className="mt-[8px]"><ProductGallery media={product.media ?? (product.images ?? [product.imageUrl]).map((src)=>({type:"image" as const,src}))} alt={`${product.name} — ${product.brand}`} badge={product.badge}/></div>
+      <div className="mt-[12px] flex items-start justify-between gap-[10px]"><div><span className="rounded-[6px] bg-[#1247d0] px-[7px] py-[3px] text-[8px] font-bold text-white">✓ ESCOLHA DO SUPLEMENTAÍ</span> <span className="text-[8px] font-bold text-emerald-600">● EM ESTOQUE</span><h1 className="mt-[6px] text-[19px] font-extrabold leading-[22px] text-[#091b40]">{product.name}</h1><p className="mt-[4px] flex items-center gap-[3px] text-[10px] text-slate-600"><Star size={11} className="fill-[#ffd90f] text-[#ffd90f]"/><b>{product.rating.toFixed(1).replace(".",",")}</b> ({product.reviewCount} avaliações)</p></div><div className="shrink-0 rounded-[13px] bg-[#ffd90f] px-[12px] py-[8px] text-center"><p className="text-[17px] font-black leading-[18px]">{formatBRL(costPerDose)}</p><p className="text-[8px] font-bold">por dose</p></div></div>
+      <div className="mt-[12px] grid grid-cols-3 divide-x divide-[#e5ecf7] rounded-[14px] bg-white py-[10px] text-center shadow-sm"><div><p className="text-[14px] font-extrabold">{product.totalServings}</p><p className="text-[8px] text-slate-500">doses</p></div><div><p className="text-[14px] font-extrabold">{product.servingSizeDesc}</p><p className="text-[8px] text-slate-500">por dose</p></div><div><p className="text-[14px] font-extrabold">{category?.name}</p><p className="text-[8px] text-slate-500">categoria</p></div></div>
+      <p className="mt-[12px] rounded-[14px] border-l-4 border-[#f14e95] bg-white p-[12px] text-[11px] leading-[15px] text-slate-600 shadow-sm">{product.description}</p>
+      <div className="mt-[12px] flex items-center justify-between rounded-[14px] bg-white p-[12px] shadow-sm"><div><p className="text-[8px] text-slate-500">Pote</p><p className="text-[20px] font-black text-[#091b40]">{formatBRL(bestPrice)}</p><p className="text-[9px] text-slate-500">no {bestOffer?.store}</p><p className="text-[8px] font-bold text-emerald-600">✓ Menor preço encontrado</p></div></div>
+      {bestOffer&&<a href={`/api/out/${bestOffer.id}`} target="_blank" rel="nofollow sponsored noopener" className="mt-[12px] flex items-center justify-center gap-[6px] rounded-full bg-[#ee2972] py-[13px] text-[13px] font-bold text-white shadow">Ver menor preço <ExternalLink size={14}/></a>}
+      <p className="mt-[8px] flex items-center justify-center gap-[4px] text-[8.5px] text-slate-500"><ShieldCheck size={11} className="text-[#1247d0]"/> Compra segura · Redirecionamento oficial · Preço atualizado hoje</p>
+      <p className="mt-[6px] text-center text-[8px] text-slate-400">Transparência: podemos receber uma comissão se você comprar por este link, sem custo extra para você.</p>
+      {others.length>0&&<><div className="mt-[18px] flex items-center justify-between"><h2 className="text-[13px] font-extrabold text-[#091b40]">Compare com outras opções</h2><Link href={`/produtos?categoria=${product.categorySlug}`} className="text-[9px] font-bold text-[#1247d0]">Ver todas ›</Link></div><div className="mt-[8px] space-y-[8px]">{others.map(o=><Link key={o.id} href={`/produtos/${o.slug}`} className="flex items-center justify-between rounded-[13px] bg-white p-[10px] shadow-sm"><div><p className="text-[11px] font-bold text-[#091b40]">{o.name}</p><p className="text-[8.5px] text-slate-500">{o.brand} · {o.totalServings} doses</p></div><div className="text-right"><p className="text-[11px] font-extrabold">{formatBRL(getBestOffer(o)?.priceInCents??0)}</p><p className="rounded bg-[#ffd90f] px-[5px] text-[9px] font-black">{formatBRL(getProductCostPerDose(o))}/dose</p></div></Link>)}</div></>}
     </div>
   );
 }
