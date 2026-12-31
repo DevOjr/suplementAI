@@ -1,34 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeftRight, BarChart3, Search, ShoppingCart, Star, Trophy } from "lucide-react";
 import { fetchProducts, getBestOffer, getProductCostPerDose } from "@/lib/catalog";
-import { formatBRL, formatCostPerDose } from "@/lib/pricing";
+import { formatBRL } from "@/lib/pricing";
 export const metadata={title:"Comparador"};
 export default async function ComparadorPage({searchParams}:{searchParams:Promise<{a?:string;b?:string}>}){
  const products=await fetchProducts(); const params=await searchParams;
- const a=products.find(p=>p.slug===params.a)??products[5]??products[0];
- const b=products.find(p=>p.slug===params.b&&p.id!==a.id)??products.find(p=>p.id!==a.id)??products[1];
+ const sorted=[...products].sort((x,y)=>getProductCostPerDose(x)-getProductCostPerDose(y));
+ const a=products.find(p=>p.slug===params.a)??sorted[0];
+ const b=products.find(p=>p.slug===params.b&&p.id!==a.id)??sorted.find(p=>p.id!==a.id)??sorted[1];
  const winner=getProductCostPerDose(a)<=getProductCostPerDose(b)?a:b;
- const rows:[string,(p:typeof a)=>string][]=[
-  ["Custo por dose",p=>formatCostPerDose(getProductCostPerDose(p))],
-  ["Doses",p=>`${p.totalServings} de ${p.servingSizeDesc}`],
-  ["Pote",p=>{const o=getBestOffer(p);return o?formatBRL(o.priceInCents):"—";}],
-  ["Avaliação",p=>p.rating?`${p.rating.toFixed(1).replace(".",",")} (${p.reviewCount??0})`:"—"],
- ];
- return (<section className="mx-auto max-w-3xl px-4 pb-28 pt-8 md:pb-12">
-  <h1 className="text-3xl font-extrabold text-slate-900">Comparador</h1>
-  <div className="relative mt-6 grid grid-cols-2 gap-3">
-   {[a,b].map(p=>(<div key={p.id} className="rounded-3xl bg-white p-4 text-center shadow-sm ring-1 ring-slate-100">
-    <Image src={p.imageUrl} alt={p.name} width={180} height={180} className="mx-auto h-40 w-40 object-contain"/>
-    <p className="mt-2 text-sm font-bold text-slate-900">{p.name}</p>
-    <Link href={`/produtos/${p.slug}`} className="mt-3 inline-block rounded-full bg-[#F14E95] px-4 py-2 text-sm font-bold text-white">Ver menor preço</Link>
-   </div>))}
-   <span className="absolute left-1/2 top-24 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full bg-[#F14E95] font-extrabold text-white">VS</span>
-  </div>
-  <div className="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
-   {rows.map(([label,fn])=>(<div key={label} className="grid grid-cols-[1fr_auto_auto] gap-4 border-b border-slate-100 py-3 last:border-0">
-    <span className="text-slate-500">{label}</span><strong className="w-24 text-right">{fn(a)}</strong><strong className="w-24 text-right">{fn(b)}</strong></div>))}
-  </div>
-  <p className="mt-5 rounded-3xl bg-[#FFD90F] p-5 text-center text-lg font-extrabold text-slate-900">Mais barato por dose: {winner.brand}</p>
-  <div className="mt-6 flex flex-wrap gap-2">{products.map(p=>(<Link key={p.id} href={`/comparador?a=${a.slug}&b=${p.slug}`} className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#2F64D6] ring-1 ring-slate-200">{p.brand}</Link>))}</div>
- </section>);
+ const loser=winner.id===a.id?b:a;
+ const saving=(getBestOffer(loser)?.priceInCents??0)-(getBestOffer(winner)?.priceInCents??0);
+ const max=Math.max(getProductCostPerDose(a),getProductCostPerDose(b));
+ return (<div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-3xl">
+  <div className="flex items-center justify-between"><Image src="/images/logo-transparente.svg" alt="SuplementAI" width={130} height={55} className="h-[42px] w-auto object-contain"/><Link href="/produtos" className="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white shadow-sm"><Search size={15}/></Link></div>
+  <div className="mt-[14px] flex items-center gap-[10px]"><span className="flex h-[44px] w-[44px] items-center justify-center rounded-[13px] bg-[#1247d0] text-white"><BarChart3 size={22}/></span><div><h1 className="text-[24px] font-extrabold leading-[26px] text-[#091b40]">Comparador</h1><p className="text-[10px] text-slate-500">Compare lado a lado e escolha o melhor para você.</p></div><span className="ml-auto rounded-full bg-[#fff3c4] px-[8px] py-[4px] text-[8px] font-bold">+ 2 produtos</span></div>
+  <div className="relative mt-[14px] grid grid-cols-2 gap-[28px]">{[a,b].map((p,i)=><details key={p.id} className="rounded-[13px] bg-white p-[8px] shadow-sm"><summary className="flex cursor-pointer list-none items-center gap-[7px]"><Image src={p.imageUrl} alt="" width={34} height={34} className="h-[34px] w-[34px] object-contain"/><span className="text-[9px] font-bold leading-[11px]">{p.name}<span className="block font-normal text-slate-500">{p.brand}</span></span></summary><div className="mt-[8px] space-y-[4px]">{products.filter(x=>x.id!==(i===0?b.id:a.id)).map(x=><Link key={x.id} href={i===0?`/comparador?a=${x.slug}&b=${b.slug}`:`/comparador?a=${a.slug}&b=${x.slug}`} className="block rounded-[8px] bg-[#f3f7ff] px-[8px] py-[6px] text-[9px] font-semibold">{x.brand} — {x.name}</Link>)}</div></details>)}<Link href={`/comparador?a=${b.slug}&b=${a.slug}`} className="absolute left-1/2 top-[16px] flex h-[32px] w-[32px] -translate-x-1/2 items-center justify-center rounded-full bg-white text-[#1247d0] shadow"><ArrowLeftRight size={15}/></Link></div>
+  <div className="relative mt-[12px] grid grid-cols-2 gap-[10px]">{[a,b].map((p,i)=><div key={p.id} className={`rounded-[18px] p-[12px] text-center shadow-sm ${i===0?"bg-white":"bg-[#fff0f6]"}`}><span className={`rounded-full px-[8px] py-[3px] text-[7.5px] font-black text-white ${i===0?"bg-[#1247d0]":"bg-[#ee2972]"}`}>{p.brand.toUpperCase()}</span><Image src={p.imageUrl} alt={p.name} width={130} height={130} className="mx-auto mt-[8px] h-[118px] w-[118px] object-contain"/><p className="mt-[6px] min-h-[28px] text-[11.5px] font-extrabold leading-[14px] text-[#091b40]">{p.name}</p><p className="text-[8.5px] text-slate-500">{p.totalServings} doses · {p.servingSizeDesc}</p><p className="mt-[3px] flex items-center justify-center gap-[3px] text-[9px]"><Star size={10} className="fill-[#ffd90f] text-[#ffd90f]"/><b>{p.rating.toFixed(1).replace(".",",")}</b> ({p.reviewCount})</p><p className="mt-[6px] text-[15px] font-black">{formatBRL(getBestOffer(p)?.priceInCents??0)} <span className="text-[8.5px] font-bold text-[#ee2972]">{formatBRL(getProductCostPerDose(p))}/dose</span></p></div>)}<span className="absolute left-1/2 top-[86px] flex h-[44px] w-[44px] -translate-x-1/2 items-center justify-center rounded-full border-4 border-white bg-[#ffd90f] text-[15px] font-black italic text-[#091b40] shadow">VS</span></div>
+  <div className="mt-[12px] rounded-[16px] bg-white p-[13px] shadow-sm"><div className="flex justify-between"><h2 className="text-[12px] font-extrabold">Custo por dose</h2><Link href={`/produtos/${winner.slug}`} className="text-[9px] font-bold text-[#1247d0]">Ver detalhes ›</Link></div>{[a,b].map(p=><div key={p.id} className="mt-[10px]"><div className="flex justify-between text-[9.5px]"><span className="font-semibold">{p.brand}</span><b className={p.id===winner.id?"text-[#ee2972]":""}>{formatBRL(getProductCostPerDose(p))}</b></div><div className="mt-[4px] h-[13px] rounded-full bg-[#eef2f8]"><div className={`h-full rounded-full ${p.id===winner.id?"bg-[#ee2972]":"bg-[#1247d0]"}`} style={{width:`${Math.max(18,getProductCostPerDose(p)/max*100)}%`}}/></div></div>)}<p className="mt-[8px] text-[8px] text-slate-400">Baseado no preço atual das lojas parceiras.</p></div>
+  <div className="mt-[12px] flex items-center gap-[10px] rounded-[16px] bg-[#ffd90f] p-[13px] shadow-sm"><Trophy size={28}/><div className="flex-1"><p className="text-[13px] font-black">Melhor custo-benefício</p><p className="text-[9px]">{winner.brand} vence no preço por dose.</p></div>{saving>0&&<span className="rounded-full bg-white px-[9px] py-[6px] text-[9px] font-black">Economize {formatBRL(saving)}</span>}</div>
+  <div className="mt-[12px] rounded-[16px] bg-white p-[13px] text-[10.5px] shadow-sm">{[["Dose por porção",a.servingSizeDesc,b.servingSizeDesc],["Doses no pote",String(a.totalServings),String(b.totalServings)],["Avaliação",a.rating.toFixed(1).replace(".",","),b.rating.toFixed(1).replace(".",",")]].map(r=><div key={r[0]} className="grid grid-cols-[1fr_auto_auto] gap-[18px] border-b border-slate-100 py-[8px] last:border-0"><span className="text-slate-500">{r[0]}</span><b className="w-[54px] text-right">{r[1]}</b><b className="w-[54px] text-right text-[#ee2972]">{r[2]}</b></div>)}</div>
+  <Link href={`/produtos/${winner.slug}`} className="mt-[14px] flex items-center justify-center gap-[8px] rounded-full bg-[#ee2972] py-[13px] text-[13px] font-bold text-white shadow"><ShoppingCart size={15}/> Ver oferta da vencedora →</Link>
+  <Link href="/produtos" className="mt-[10px] block rounded-full border border-[#dce4f0] bg-white py-[11px] text-center text-[11px] font-bold text-[#1247d0]">Ver todos os produtos ›</Link>
+ </div>);
 }
