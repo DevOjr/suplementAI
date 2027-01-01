@@ -7,7 +7,7 @@ export async function POST(req:Request){
  const agent=AGENT_SKILLS[agentId as AgentId];
  if(!agent||!message) return NextResponse.json({error:"agentId e message obrigatórios"},{status:400});
  const products=await fetchProducts().catch(()=>[]);
- const catalogo=products.slice(0,10).map(p=>{const o=getBestOffer(p);const c=getProductCostPerDose(p);return `${p.name} (${p.brand}) ${o?formatBRL(o.priceCents):""} ${c?formatCostPerDose(c)+"/dose":""}`;}).join("; ");
+ const catalogo=products.slice(0,10).map(p=>{const o=getBestOffer(p);const c=getProductCostPerDose(p);return `${p.name} (${p.brand}) ${o?formatBRL(o.priceInCents):""} ${c?formatCostPerDose(c)+"/dose":""}`;}).join("; ");
  const key=process.env.GEMINI_API_KEY;
  if(!key) return NextResponse.json({reply:`${DISCLAIMER}\n\nCatálogo atual: ${catalogo}. (IA generativa aguardando GEMINI_API_KEY no ambiente.)`});
  const prompt=`${agent.system}\n${DISCLAIMER} Deixe isso claro na primeira resposta.\nCatálogo real: ${catalogo}\nPergunta: ${String(message).slice(0,1000)}\nResponda em português, curto e prático.`;
