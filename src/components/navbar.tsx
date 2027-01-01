@@ -4,7 +4,9 @@ import Link from "next/link";
 const navLinks = [
   { href: "/", label: "Início" },
   { href: "/produtos", label: "Produtos" },
-  { href: "/blog", label: "Blog" },
+  { href: "/comparador", label: "Comparar" },
+  { href: "/ofertas", label: "Ofertas" },
+  { href: "/agentes-ia", label: "Espec-IA-listas" },
 ];
 
 export function Navbar() {
