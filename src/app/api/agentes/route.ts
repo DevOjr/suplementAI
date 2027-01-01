@@ -14,5 +14,7 @@ export async function POST(req:Request){
  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:220,temperature:0.6}})});
  const data=await r.json().catch(()=>null);
  const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\*+/g,"").replace(/^#+\s*/gm,"");
- return NextResponse.json({reply:reply||`${DISCLAIMER}\n\nNão consegui gerar agora (Gemini ${r.status}: ${data?.error?.message||"erro"}). Catálogo: ${catalogo}`});
+ const q=String(message).toLowerCase();const rec=products.find(p=>q.includes("creatina")&&p.categorySlug==="creatina")||products.find(p=>q.includes("whey")&&p.categorySlug==="whey-protein")||products.find(p=>(q.includes("pré")||q.includes("pre"))&&p.categorySlug==="pre-treino")||[...products].sort((a,b)=>getProductCostPerDose(a)-getProductCostPerDose(b))[0];
+ const produto=rec?{name:rec.name,slug:rec.slug,img:rec.imageUrl||""}:null;
+ return NextResponse.json({produto,reply:reply||`${DISCLAIMER}\n\nNão consegui gerar agora (Gemini ${r.status}: ${data?.error?.message||"erro"}). Catálogo: ${catalogo}`});
 }
