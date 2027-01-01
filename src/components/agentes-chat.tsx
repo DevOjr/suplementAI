@@ -14,7 +14,7 @@ export function AgentesChat(){
  const [msgs,setMsgs]=useState<Msg[]>([{from:"agent",text:agents[0].hello}]);
  const [input,setInput]=useState("");
  function pick(a:typeof agents[0]){setAgent(a);setMsgs([{from:"agent",text:a.hello}]);}
- async function ask(q:string){if(!q.trim())return;setMsgs(m=>[...m,{from:"user",text:q}]);setInput("");try{const r=await fetch("/api/agentes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agentId:agent.id,message:q,history:msgs.slice(-4).map(m=>m.text).join(" | ")})});const d=await r.json();setMsgs(m=>[...m,{from:"agent",text:d.reply||agent.answer,produto:d.produto}]);}catch{setMsgs(m=>[...m,{from:"agent",text:agent.answer}]);}}
+ async function ask(q:string){if(!q.trim())return;setMsgs(m=>[...m,{from:"user",text:q}]);setInput("");try{const r=await fetch("/api/agentes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agentId:agent.id,message:q,history:msgs.slice(-6).map(m=>m.text+(m.produto?" ["+m.produto.slug+"]":"")).join(" | ")})});const d=await r.json();setMsgs(m=>[...m,{from:"agent",text:d.reply||agent.answer,produto:d.produto}]);}catch{setMsgs(m=>[...m,{from:"agent",text:agent.answer}]);}}
  return <div>
   <div className="grid grid-cols-3 gap-[8px]">{agents.map(a=><button key={a.id} onClick={()=>pick(a)} className={`relative rounded-[18px] bg-white p-[10px] text-center shadow-sm transition active:scale-[0.97] ${agent.id===a.id?"ring-2 ring-[#ee2972]":""}`}>
    {agent.id===a.id&&<span className="absolute right-[7px] top-[7px] flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#ee2972] text-white"><Check size={11}/></span>}
