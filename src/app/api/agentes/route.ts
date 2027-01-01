@@ -11,7 +11,7 @@ export async function POST(req:Request){
  const key=process.env.GEMINI_API_KEY;
  if(!key) return NextResponse.json({reply:`${DISCLAIMER}\n\nCatálogo atual: ${catalogo}. (IA generativa aguardando GEMINI_API_KEY no ambiente.)`});
  const prompt=`${agent.system}\n${DISCLAIMER} Deixe isso claro na primeira resposta.\nCatálogo real: ${catalogo}\nPergunta: ${String(message).slice(0,1000)}\nResponda em português, curto e prático.`;
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
  const data=await r.json().catch(()=>null);
  const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text;
  return NextResponse.json({reply:reply||`${DISCLAIMER}\n\nNão consegui gerar agora. Catálogo: ${catalogo}`});
