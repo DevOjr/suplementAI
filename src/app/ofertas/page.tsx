@@ -11,7 +11,7 @@ export default async function OfertasPage({searchParams}:{searchParams:Promise<{
  const cat=sp.categoria??"";
  const filters=[["","Todos",LayoutGrid],["whey-protein","Whey",Milk],["creatina","Creatina",Package],["pre-treino","Pré-Treino",Zap]] as const;
  const medals=["#ffd90f","#cbd5e1","#f59e0b","#1247d0","#f14e95"];
- return (<div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-3xl">
+ return (<div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-[390px] md:shadow-[0_0_60px_#1247d033]">
   <div className="relative -mx-[14px] -mt-[14px] h-[92px] overflow-hidden bg-[#e5effd]"><Image src="/images/header-comparador.svg" alt="" width={390} height={136} className="absolute inset-0 h-full w-full object-cover"/><div className="relative px-[14px] pt-[14px]"><Image src="/images/logo-transparente.svg" alt="SuplementAI" width={130} height={55} className="h-[42px] w-auto object-contain"/></div></div>
   <h1 className="mt-[14px] text-[30px] font-black leading-[32px] tracking-[-1px] text-[#091b40]">Ofertas <span className="text-[#ee2972]">em alta</span></h1>
   <p className="mt-[4px] text-[10.5px] leading-[14px] text-slate-500">Ranking pelo menor custo por dose.<br/>Mais economia pra você, sem abrir mão da qualidade.</p>

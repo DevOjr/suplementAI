@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   const others=(await fetchProducts()).filter(x=>x.categorySlug===product.categorySlug&&x.id!==product.id).sort((a,b)=>getProductCostPerDose(a)-getProductCostPerDose(b)).slice(0,3);
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-3xl">
+    <div className="relative mx-auto min-h-screen w-full max-w-[390px] bg-[#f3f7ff] px-[14px] pb-[100px] pt-[14px] md:max-w-[390px] md:shadow-[0_0_60px_#1247d033]">
       <div className="flex items-center justify-between"><Link href="/produtos" className="text-[#091b40]"><ArrowLeft size={20}/></Link><Image src="/images/logo-transparente.svg" alt="SuplementAI" width={120} height={51} className="h-[38px] w-auto object-contain"/><ProductActions title={product.name}/></div>
       <p className="mt-[10px] text-[9px] text-slate-500">Início &nbsp;›&nbsp; {category?.name} &nbsp;›&nbsp; <span className="font-bold text-[#1247d0]">{product.brand}</span></p>
       <div className="mt-[8px]"><ProductGallery media={product.media ?? (product.images ?? [product.imageUrl]).map((src)=>({type:"image" as const,src}))} alt={`${product.name} — ${product.brand}`} badge={product.badge}/></div>
