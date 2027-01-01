@@ -14,5 +14,5 @@ export async function POST(req:Request){
  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
  const data=await r.json().catch(()=>null);
  const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text;
- return NextResponse.json({reply:reply||`${DISCLAIMER}\n\nNão consegui gerar agora. Catálogo: ${catalogo}`});
+ return NextResponse.json({reply:reply||`${DISCLAIMER}\n\nNão consegui gerar agora (Gemini ${r.status}: ${data?.error?.message||"erro"}). Catálogo: ${catalogo}`});
 }
