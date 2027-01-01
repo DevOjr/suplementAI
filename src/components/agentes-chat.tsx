@@ -14,7 +14,7 @@ export function AgentesChat(){
  const [msgs,setMsgs]=useState<Msg[]>([{from:"agent",text:agents[0].hello}]);
  const [input,setInput]=useState("");
  function pick(a:typeof agents[0]){setAgent(a);setMsgs([{from:"agent",text:a.hello}]);}
- function ask(q:string){if(!q.trim())return;setMsgs(m=>[...m,{from:"user",text:q},{from:"agent",text:agent.answer}]);setInput("");}
+ async function ask(q:string){if(!q.trim())return;setMsgs(m=>[...m,{from:"user",text:q}]);setInput("");try{const r=await fetch("/api/agentes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agentId:agent.id,message:q})});const d=await r.json();setMsgs(m=>[...m,{from:"agent",text:d.reply||agent.answer}]);}catch{setMsgs(m=>[...m,{from:"agent",text:agent.answer}]);}}
  return <div>
   <div className="grid grid-cols-3 gap-[8px]">{agents.map(a=><button key={a.id} onClick={()=>pick(a)} className={`relative rounded-[18px] bg-white p-[10px] text-center shadow-sm transition active:scale-[0.97] ${agent.id===a.id?"ring-2 ring-[#ee2972]":""}`}>
    {agent.id===a.id&&<span className="absolute right-[7px] top-[7px] flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#ee2972] text-white"><Check size={11}/></span>}
@@ -34,6 +34,6 @@ export function AgentesChat(){
   <p className="mt-[16px] text-[12px] font-extrabold text-[#091b40]">Perguntas frequentes ✨</p>
   <div className="mt-[8px] flex flex-wrap gap-[7px]">{agent.tags.map(t=><button key={t} onClick={()=>ask(t)} className="rounded-full border border-[#dce4f0] bg-white px-[12px] py-[8px] text-[10px] font-semibold text-[#091b40] shadow-sm transition active:scale-95">{t} ›</button>)}</div>
   <div className="mt-[12px] flex items-center gap-[8px] rounded-full bg-white p-[6px] pl-[8px] shadow-md"><span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-[#ee2972] text-white"><Plus size={16}/></span><input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&ask(input)} placeholder="Pergunte sobre suplementos..." className="w-full bg-transparent text-[11.5px] outline-none"/><Mic size={16} className="shrink-0 text-slate-400"/><button aria-label="Enviar" onClick={()=>ask(input)} className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#ee2972] to-[#ff6aa9] text-white shadow transition active:scale-90"><Send size={16}/></button></div>
-  <p className="mt-[8px] text-center text-[8.5px] text-slate-400">Sessão única de dúvidas. Não substitui orientação profissional de saúde.</p>
+  <p className="mt-[8px] text-center text-[8.5px] text-slate-400">IA de consulta rápida, não é especialista humano e não tem validade legal. Sessão reinicia ao trocar de agente ou sair da página.</p>
  </div>;
 }
