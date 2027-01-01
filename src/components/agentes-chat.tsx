@@ -1,10 +1,12 @@
 "use client";
-import { Bot, Dumbbell, FlaskConical, Send, Wallet } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Check, Mic, Plus, Send, Star } from "lucide-react";
 import { useState } from "react";
 const agents=[
- {id:"dose",name:"Dra. Dose",role:"Custo por dose",icon:Wallet,color:"#1247d0",hello:"Oi! Eu comparo o custo por dose real dos produtos do catálogo. Pergunta qual creatina ou whey vale mais a pena.",answer:"Pelo catálogo atual, olha sempre o custo por dose: creatina Qualy Nutri sai R$ 0,20/dose e Under Labz R$ 0,21/dose. Whey Leader sai R$ 2,63/dose contra R$ 3,59 do Profit. Quer que eu compare alguma categoria específica?"},
- {id:"formula",name:"Prof. Fórmula",role:"Rótulo e fórmula",icon:FlaskConical,color:"#ee2972",hello:"Eu leio rótulo e fórmula: dose, porção e o que vem junto no pote. Manda tua dúvida.",answer:"Regra rápida: confira a porção do rótulo, quantas doses reais o pote rende e se a fórmula traz extras como creatina ou taurina no whey. Dose do scoop nem sempre é a dose do rótulo."},
- {id:"treino",name:"Coach Shape",role:"Treino e uso",icon:Dumbbell,color:"#e0b900",hello:"Eu ajudo no uso prático: quando tomar, quanto e como encaixar na rotina.",answer:"Creatina é uso diário, 3g por dia, em qualquer horário, com constância. Whey entra para bater a proteína do dia. Pré-treino, 20 a 30 minutos antes, sem exagerar na cafeína à noite."},
+ {id:"treino",name:"Treino",tag:"Hipertrofia",desc:"Massa, força e treino pesado",img:"/images/brand/avatar-treino.png",hello:"E aí! Sou o especialista de Treino. Te ajudo com massa muscular e os melhores suplementos pra sua meta. O que você quer alcançar hoje?",answer:"Perfeito! Para hipertrofia, comece pelo básico que funciona: whey para bater a proteína do dia e creatina 3g todos os dias, com treino progressivo.",tags:["Qual whey para hipertrofia?","Preciso de creatina?","Quando tomar?","É seguro todo dia?"]},
+ {id:"nutricao",name:"Nutrição",tag:"Bem-estar",desc:"Saúde, imunidade e leveza",img:"/images/brand/avatar-nutricao.png",hello:"Olá! Sou o especialista de Nutrição. Leio rótulo, fórmula e dose com você. Qual a dúvida?",answer:"Olha a porção do rótulo e quantas doses reais o pote rende. Scoop cheio nem sempre é a dose do rótulo, e whey com creatina na fórmula não é fórmula limpa.",tags:["Como ler o rótulo?","Whey concentrado ou isolado?","O que é custo por dose?","Tem açúcar escondido?"]},
+ {id:"ofertas",name:"Ofertas",tag:"Economia",desc:"Menor custo por dose",img:"/images/brand/avatar-ofertas.png",hello:"Fala! Sou o especialista de Ofertas. Comparo o custo por dose real pra você não pagar caro no pote.",answer:"No catálogo atual: creatina Qualy Nutri R$ 0,20/dose, Under Labz R$ 0,21/dose e whey Leader R$ 2,63/dose contra R$ 3,59 do Profit.",tags:["Creatina mais barata?","Whey com melhor custo?","Vale pré-treino?","Comparar dois produtos"]},
 ];
 type Msg={from:"user"|"agent";text:string};
 export function AgentesChat(){
@@ -12,11 +14,26 @@ export function AgentesChat(){
  const [msgs,setMsgs]=useState<Msg[]>([{from:"agent",text:agents[0].hello}]);
  const [input,setInput]=useState("");
  function pick(a:typeof agents[0]){setAgent(a);setMsgs([{from:"agent",text:a.hello}]);}
- function send(){const q=input.trim();if(!q)return;setMsgs(m=>[...m,{from:"user",text:q},{from:"agent",text:agent.answer}]);setInput("");}
+ function ask(q:string){if(!q.trim())return;setMsgs(m=>[...m,{from:"user",text:q},{from:"agent",text:agent.answer}]);setInput("");}
  return <div>
-  <div className="grid grid-cols-3 gap-[8px]">{agents.map(a=>{const Icon=a.icon;return <button key={a.id} onClick={()=>pick(a)} className={`rounded-[16px] p-[11px] text-left shadow-sm transition active:scale-[0.97] ${agent.id===a.id?"bg-[#091b40] text-white":"bg-white text-[#091b40]"}`}><span className="flex h-[34px] w-[34px] items-center justify-center rounded-full text-white" style={{background:a.color}}><Icon size={17}/></span><p className="mt-[7px] text-[11px] font-extrabold leading-[13px]">{a.name}</p><p className={`text-[8.5px] ${agent.id===a.id?"text-white/70":"text-slate-500"}`}>{a.role}</p></button>})}</div>
-  <div className="mt-[12px] min-h-[300px] space-y-[9px] rounded-[18px] bg-white p-[13px] shadow-sm">{msgs.map((m,i)=><div key={i} className={`flex ${m.from==="user"?"justify-end":"justify-start"}`}><p className={`max-w-[82%] rounded-[15px] px-[12px] py-[9px] text-[11.5px] leading-[16px] ${m.from==="user"?"rounded-br-[4px] bg-[#1247d0] text-white":"rounded-bl-[4px] bg-[#f3f7ff] text-[#091b40]"}`}>{m.text}</p></div>)}</div>
-  <div className="mt-[10px] flex items-center gap-[8px] rounded-full bg-white p-[6px] pl-[14px] shadow-sm"><Bot size={16} className="shrink-0 text-[#1247d0]"/><input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder={`Pergunte para ${agent.name}...`} className="w-full bg-transparent text-[11.5px] outline-none"/><button aria-label="Enviar" onClick={send} className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#ee2972] text-white transition active:scale-90"><Send size={15}/></button></div>
+  <div className="grid grid-cols-3 gap-[8px]">{agents.map(a=><button key={a.id} onClick={()=>pick(a)} className={`relative rounded-[18px] bg-white p-[10px] text-center shadow-sm transition active:scale-[0.97] ${agent.id===a.id?"ring-2 ring-[#ee2972]":""}`}>
+   {agent.id===a.id&&<span className="absolute right-[7px] top-[7px] flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#ee2972] text-white"><Check size={11}/></span>}
+   <Image src={a.img} alt={a.name} width={84} height={84} className="mx-auto h-[72px] w-[72px] rounded-full object-cover object-top"/>
+   <p className="mt-[6px] text-[13px] font-extrabold text-[#091b40]">{a.name}</p>
+   <span className="mt-[2px] inline-block rounded-full bg-[#fff0f6] px-[8px] py-[2px] text-[8px] font-bold text-[#ee2972]">{a.tag}</span>
+   <p className="mt-[5px] min-h-[26px] text-[8.5px] leading-[11px] text-slate-500">{a.desc}</p>
+   <span className={`mt-[6px] block rounded-full py-[7px] text-[9.5px] font-bold ${agent.id===a.id?"bg-[#091b40] text-white":"border border-[#dce4f0] text-[#091b40]"}`}>{agent.id===a.id?"Selecionado ✓":"Selecionar"}</span>
+  </button>)}</div>
+  <p className="mx-auto mt-[14px] w-fit rounded-full bg-[#e5effd] px-[12px] py-[4px] text-[9px] font-semibold text-slate-500">Hoje</p>
+  <div className="mt-[10px] space-y-[10px]">{msgs.map((m,i)=>m.from==="agent"?
+   <div key={i} className="flex gap-[8px]"><Image src={agent.img} alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 rounded-full object-cover object-top ring-2 ring-emerald-400"/><div className="max-w-[84%] rounded-[16px] rounded-tl-[4px] bg-white p-[11px] shadow-sm"><p className="text-[11px] font-extrabold text-[#091b40]">{agent.name} <span className="float-right text-[8px] font-normal text-slate-400">agora</span></p><p className="mt-[3px] text-[11.5px] leading-[16px] text-[#091b40]">{m.text}</p>
+   {i===msgs.length-1&&msgs.length>1&&<div className="mt-[9px] flex gap-[9px] rounded-[13px] bg-[#f3f7ff] p-[9px]"><Image src="https://m.media-amazon.com/images/I/51fbGg8bO6L._AC_SL1080_.jpg" alt="" width={52} height={62} className="h-[62px] w-[52px] object-contain"/><div><p className="text-[11px] font-extrabold">Confira no catálogo</p><p className="flex items-center gap-[3px] text-[8.5px] text-slate-500"><Star size={10} className="fill-[#ffd90f] text-[#ffd90f]"/> preços e custo por dose reais</p><Link href="/produtos" className="mt-[5px] inline-block rounded-full bg-[#ee2972] px-[11px] py-[5px] text-[9px] font-bold text-white">Ver produto →</Link></div></div>}
+   </div></div>:
+   <div key={i} className="flex justify-end"><p className="max-w-[82%] rounded-[16px] rounded-br-[4px] bg-gradient-to-r from-[#ee2972] to-[#ff6aa9] px-[12px] py-[10px] text-[11.5px] leading-[16px] text-white shadow-sm">{m.text}</p></div>)}
+  </div>
+  <p className="mt-[16px] text-[12px] font-extrabold text-[#091b40]">Perguntas frequentes ✨</p>
+  <div className="mt-[8px] flex flex-wrap gap-[7px]">{agent.tags.map(t=><button key={t} onClick={()=>ask(t)} className="rounded-full border border-[#dce4f0] bg-white px-[12px] py-[8px] text-[10px] font-semibold text-[#091b40] shadow-sm transition active:scale-95">{t} ›</button>)}</div>
+  <div className="mt-[12px] flex items-center gap-[8px] rounded-full bg-white p-[6px] pl-[8px] shadow-md"><span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-[#ee2972] text-white"><Plus size={16}/></span><input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&ask(input)} placeholder="Pergunte sobre suplementos..." className="w-full bg-transparent text-[11.5px] outline-none"/><Mic size={16} className="shrink-0 text-slate-400"/><button aria-label="Enviar" onClick={()=>ask(input)} className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#ee2972] to-[#ff6aa9] text-white shadow transition active:scale-90"><Send size={16}/></button></div>
   <p className="mt-[8px] text-center text-[8.5px] text-slate-400">Sessão única de dúvidas. Não substitui orientação profissional de saúde.</p>
  </div>;
 }
