@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images-cdn.kyte.site" },
       { protocol: "https", hostname: "meumundofit.com.br" },
       { protocol: "https", hostname: "assets.pechinchou.com.br" },
+      { protocol: "https", hostname: "dcdn-us.mitiendanube.com" },
+      { protocol: "https", hostname: "cdn.shopify.com" },
+      { protocol: "https", hostname: "eletropromobr.com.br" },
+      { protocol: "https", hostname: "portalnewgen.com.br" },
+      { protocol: "https", hostname: "www.madrugaosuplementos.com.br" },
     ],
   },
 };
