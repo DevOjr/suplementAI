@@ -17,10 +17,10 @@ export async function POST(req:Request){
  const catPool=cat?pool.filter(p=>p.categorySlug===cat):pool;
  const byName=catPool.find(p=>q.includes(p.brand.toLowerCase()));
  const rec=byName||catPool[0]||pool[0];
- const produto=rec?{name:rec.name,slug:rec.slug,img:rec.imageUrl||""}:null;
+ const querProduto=/creatina|whey|pré|pre-treino|preço|preco|barat|custo|link|comprar|produto|outro|outra|oferta|compar/.test(q);const produto=querProduto&&rec?{name:rec.name,slug:rec.slug,img:rec.imageUrl||""}:null;
  const key=process.env.GEMINI_API_KEY;
  if(!key) return NextResponse.json({produto,reply:`${DISCLAIMER}\n\nCatálogo atual: ${catalogo}.`});
- const prompt=`${agent.system}\nNão repita aviso de IA. Catálogo real: ${catalogo}\nHistórico: ${String(history||"").slice(0,800)}\nPergunta: ${String(message).slice(0,1000)}\nProduto recomendado nesta resposta (fale só dele, com link): ${rec?rec.name+" /produtos/"+rec.slug:""}\nPortuguês, curto.`;
+ const prompt=`${agent.system}\nNão repita aviso de IA. Catálogo real: ${catalogo}\nHistórico: ${String(history||"").slice(0,800)}\nPergunta: ${String(message).slice(0,1000)}\nSó sugira produto se a pergunta pedir; se sugerir, fale só deste, com link: ${rec?rec.name+" /produtos/"+rec.slug:""}\nPortuguês, curto.`;
  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:220,temperature:0.6}})});
  const data=await r.json().catch(()=>null);
  const reply=data?.candidates?.[0]?.content?.parts?.[0]?.text?.replace(/\*+/g,"").replace(/^#+\s*/gm,"");
