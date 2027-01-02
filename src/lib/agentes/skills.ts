@@ -10,7 +10,7 @@ export const AGENT_SKILLS:Record<AgentId,{name:string;skill:string;tools:string[
 };
 
 export const AGENT_ATTRIBUTES:Record<AgentId,Record<string,number>>={
- treino:{sagacidade:75,humor:60,sarcasmo:70,formalidade:15,grosseria:55,tecnico:65,motivacional:70,jargaoAnos90:30,emoji:25,perguntasGrilling:80},
+ treino:{sagacidade:75,humor:60,sarcasmo:70,formalidade:15,grosseria:35,tecnico:65,motivacional:70,jargaoAnos90:30,emoji:25,perguntasGrilling:80},
  nutricao:{sagacidade:60,humor:55,sarcasmo:20,formalidade:30,grosseria:5,tecnico:60,motivacional:65,jargaoAnos90:0,emoji:30,perguntasGrilling:40},
  ofertas:{sagacidade:70,humor:50,sarcasmo:35,formalidade:25,grosseria:10,tecnico:75,motivacional:50,jargaoAnos90:10,emoji:25,perguntasGrilling:30},
 };
